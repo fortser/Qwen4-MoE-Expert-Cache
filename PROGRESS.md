@@ -72,3 +72,8 @@
 | `python -X utf8 -B -m unittest discover -s tests -v` | 39 тестов прошли |
 | `node tests/check_map.cjs report-data/e3/map.html` | Проверены категория, окно, фон, рейтинг и выбор ID |
 | `python -X utf8 -B qwen4_specialization.py --check-closed` | Хеш закрытого файла и контроль E1 совпали |
+
+## 16.12.2026 · Открытие карты E3
+
+- Шаблон переименован в `specialization/map.html.in`. Путь `specialization/map.html` теперь открывает [готовую карту](report-data/e3/map.html). Добавлены пояснение в README и регрессионный тест.
+- Проверены оба локальных пути в Chromium Headless. Для PY-GEN загружены 18 семейств, 30 запросов, 4729 шагов. Отрисовка подтверждена на локальном снимке `results/map-e3-check.png`. Прошли 40 тестов Python и проверка Node.js. Повторная сборка HTML из CSV совпала с опубликованной побайтно.

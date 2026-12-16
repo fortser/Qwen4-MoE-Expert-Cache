@@ -43,7 +43,8 @@
 | [specialization/open.txt](specialization/open.txt), [qwen4_corpus.py](qwen4_corpus.py) | Исходные задачи, варианты и проверка пересечений |
 | [qwen4_e3.py](qwen4_e3.py) | Контроли, токенизация, серия R1 и возобновление |
 | [qwen4_map.py](qwen4_map.py), [qwen4_screen.py](qwen4_screen.py) | Сверка событий, частоты, сравнения по семействам и перестановочный тест |
-| [specialization/map.html](specialization/map.html) | Шаблон интерактивной карты, в который при сборке подставляются частоты |
+| [report-data/e3/map.html](report-data/e3/map.html) | Готовая автономная карта. [Старый путь](specialization/map.html) перенаправляет к ней. |
+| [specialization/map.html.in](specialization/map.html.in) | Шаблон для сборки карты скриптом `qwen4_map.py` |
 
 ## Отчёты и документация (нумерованные)
 

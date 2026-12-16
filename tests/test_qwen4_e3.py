@@ -57,6 +57,17 @@ class OpenCorpus(unittest.TestCase):
 
 
 class FrequencyMap(unittest.TestCase):
+    def test_html_entry_points(self):
+        template = (pilot.STUDY/"map.html.in").read_text(encoding="utf8")
+        self.assertEqual(template.count("__DATA__"), 1)
+        redirect = (pilot.STUDY/"map.html").read_text(encoding="utf8")
+        target = "../report-data/e3/map.html"
+        self.assertIn(f'content="0; url={target}"', redirect)
+        self.assertIn(f'href="{target}"', redirect)
+        page = (pilot.STUDY/target).read_text(encoding="utf8")
+        self.assertNotIn("__DATA__", page)
+        self.assertIn('"encoded": "', page)
+
     def test_window_boundaries_and_missing(self):
         for n in (1,8,9,32,33,64,65,128,129,159):
             row = dict(steps=n,counts=mapping.count_windows(pass_layers(1,True)*n))

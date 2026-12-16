@@ -301,7 +301,8 @@ def heatmap(dest, reach):
             count += 1
     require(2*count == len(data), "Неполная карта")
     dataset = dict(categories=CLASSES, phases=phases, reach=reach, encoded=base64.b64encode(data).decode())
-    template = (p.STUDY/"map.html").read_text(encoding="utf8")
+    template = (p.STUDY/"map.html.in").read_text(encoding="utf8")
+    require(template.count("__DATA__") == 1, "В шаблоне карты должен быть один маркер данных")
     (dest/"map.html").write_text(template.replace("__DATA__",json.dumps(dataset)),encoding="utf8")
 
 
