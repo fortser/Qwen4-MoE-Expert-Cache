@@ -78,9 +78,10 @@ def validate_lengths(jobs, lengths):
         j.update(rendered_sha256=r["sha"], input_tokens=r["size"])
 
 
-def freeze(out, jobs, screening):
+def freeze(out, jobs, screening, extra_paths=()):
     paths = [STUDY/name for name in ("protocol.md","manifest.json","closed.json","pilot.json","open.txt")]
     paths += [Path(mod.__file__) for mod in (p.q,p.study,p,audit,corpus)] + [Path(__file__)]
+    paths.extend(extra_paths)
     hashes = {path.name:sha(path) for path in paths}
     hashes["preflight"] = sha(out/"preflight.json")
     if not (out/"manifest.json").exists():
@@ -101,15 +102,17 @@ def ident(i, job):
     return f"{i:03}_{job['category']}_{job['variant_id']}"
 
 
-def run(out, jobs):
+def run(out, jobs, validation=False):
     info = read_json(out/"preflight.json")
     p.verify_build(info)
     p.study.verify_code0()
-    screening = corpus.screen(jobs)
+    screening = corpus.screen(jobs, validation)
     empty = verify_controls(out)
     validate_lengths(jobs, p.rows(out/"lengths.jsonl"))
-    freeze(out, jobs, screening)
-    started = p.time.time()
+    extra = [STUDY/"validation.txt", STUDY/"e4.md", ROOT/"qwen4_e4.py",
+             ROOT/"report-data/e3/evidence.json"] if validation else []
+    freeze(out, jobs, screening, extra)
+    started = read_json(out/"start.json")["started"] if validation else p.time.time()
     p.observe(out, started)
     completed = {r["load_id"].split("-retry")[0]:r for r in p.rows(out/"validated.jsonl")}
     for i,job in enumerate(jobs,1):
@@ -125,7 +128,7 @@ def run(out, jobs):
             p.verify_build(info)
             p.check_resources(out,started)
             name = base if not previous else f"{base}-retry{len(previous)}"
-            p.q.say(f"E3 {name} / 300")
+            p.q.say(f"{'E4' if validation else 'E3'} {name} / {len(jobs)}")
             try:
                 p.run_one(out,name,job,empty,previous[-1] if previous else None)
                 row = p.rows(out/"metrics.jsonl")[-1]
@@ -140,7 +143,7 @@ def run(out, jobs):
                 if attempt:
                     raise
                 previous.append(name)
-    require(len(p.rows(out/"validated.jsonl")) == 300, "Неполный сбор")
+    require(len(p.rows(out/"validated.jsonl")) == len(jobs), "Неполный сбор")
 
 
 if __name__ == "__main__":

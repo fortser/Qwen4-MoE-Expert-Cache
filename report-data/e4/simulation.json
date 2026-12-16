@@ -1,0 +1,350 @@
+{
+  "tuner_sha256": "5d949cf8c73b5e2e38b4a9f2e21ebf1e9288a4f1736a32e6a8cfca9937b46a42",
+  "synthetic": true,
+  "calibrated": false,
+  "reason": "R1 only. No R4 state or per-step events. Decode starts from hypothetical profiles.",
+  "families": {
+    "E4-PY-FIX-01": {
+      "hidden_prefill": 161,
+      "visible_request": {
+        "hits": 43576,
+        "misses": 9584,
+        "bytes": 19838304256,
+        "hit_rate": 0.8197140707298721
+      },
+      "observed_hit_rate": 0.8253197893152746,
+      "hit_error_pp": -0.5605718585402486,
+      "observed_bytes_including_probe": 20244400000.0,
+      "byte_error": 0.031093604157198973,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 42445,
+            "misses": 8435,
+            "bytes": 17457348608,
+            "hit_rate": 0.8342177672955975
+          },
+          "first32": {
+            "hits": 7398,
+            "misses": 2842,
+            "bytes": 5904187392,
+            "hit_rate": 0.7224609375
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 43587,
+            "misses": 7293,
+            "bytes": 15051751424,
+            "hit_rate": 0.8566627358490566
+          },
+          "first32": {
+            "hits": 8524,
+            "misses": 1716,
+            "bytes": 3533398016,
+            "hit_rate": 0.832421875
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 43839,
+            "misses": 7041,
+            "bytes": 14520557568,
+            "hit_rate": 0.8616155660377358
+          },
+          "first32": {
+            "hits": 8740,
+            "misses": 1500,
+            "bytes": 3075686400,
+            "hit_rate": 0.853515625
+          }
+        }
+      }
+    },
+    "E4-AGENT-01": {
+      "hidden_prefill": 163,
+      "visible_request": {
+        "hits": 36558,
+        "misses": 8241,
+        "bytes": 16989036544,
+        "hit_rate": 0.8160450010044867
+      },
+      "observed_hit_rate": 0.8231656956628496,
+      "hit_error_pp": -0.7120694658362847,
+      "observed_bytes_including_probe": 17384500000.0,
+      "byte_error": 0.03682036572809122,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 35314,
+            "misses": 7246,
+            "bytes": 14921056256,
+            "hit_rate": 0.8297462406015037
+          },
+          "first32": {
+            "hits": 6751,
+            "misses": 3489,
+            "bytes": 7312908288,
+            "hit_rate": 0.65927734375
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 36454,
+            "misses": 6106,
+            "bytes": 12537536512,
+            "hit_rate": 0.856531954887218
+          },
+          "first32": {
+            "hits": 7762,
+            "misses": 2478,
+            "bytes": 5189230592,
+            "hit_rate": 0.7580078125
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 36613,
+            "misses": 5947,
+            "bytes": 12202287104,
+            "hit_rate": 0.8602678571428571
+          },
+          "first32": {
+            "hits": 7906,
+            "misses": 2334,
+            "bytes": 4883464192,
+            "hit_rate": 0.7720703125
+          }
+        }
+      }
+    },
+    "E4-PY-FIX-02": {
+      "hidden_prefill": 153,
+      "visible_request": {
+        "hits": 44673,
+        "misses": 8463,
+        "bytes": 17514209280,
+        "hit_rate": 0.8407294489611563
+      },
+      "observed_hit_rate": 0.8485772357723578,
+      "hit_error_pp": -0.7847786811201463,
+      "observed_bytes_including_probe": 17683100000.0,
+      "byte_error": 0.04901156380951299,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 43487,
+            "misses": 7393,
+            "bytes": 15296004096,
+            "hit_rate": 0.8546973270440251
+          },
+          "first32": {
+            "hits": 7380,
+            "misses": 2860,
+            "bytes": 5951930368,
+            "hit_rate": 0.720703125
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 44627,
+            "misses": 6253,
+            "bytes": 12907003904,
+            "hit_rate": 0.8771029874213836
+          },
+          "first32": {
+            "hits": 8425,
+            "misses": 1815,
+            "bytes": 3755868160,
+            "hit_rate": 0.82275390625
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 44849,
+            "misses": 6031,
+            "bytes": 12436299776,
+            "hit_rate": 0.8814661949685535
+          },
+          "first32": {
+            "hits": 8647,
+            "misses": 1593,
+            "bytes": 3287449600,
+            "hit_rate": 0.84443359375
+          }
+        }
+      }
+    },
+    "E4-AGENT-02": {
+      "hidden_prefill": 160,
+      "visible_request": {
+        "hits": 28496,
+        "misses": 7667,
+        "bytes": 15894945792,
+        "hit_rate": 0.7879877222575561
+      },
+      "observed_hit_rate": 0.794596687221746,
+      "hit_error_pp": -0.6608964964189945,
+      "observed_bytes_including_probe": 16432600000.0,
+      "byte_error": 0.03030031133235145,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 27340,
+            "misses": 6580,
+            "bytes": 13624360960,
+            "hit_rate": 0.8060141509433962
+          },
+          "first32": {
+            "hits": 6908,
+            "misses": 3332,
+            "bytes": 6961905664,
+            "hit_rate": 0.674609375
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 28482,
+            "misses": 5438,
+            "bytes": 11225595904,
+            "hit_rate": 0.8396816037735849
+          },
+          "first32": {
+            "hits": 7964,
+            "misses": 2276,
+            "bytes": 4743454720,
+            "hit_rate": 0.777734375
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 28620,
+            "misses": 5300,
+            "bytes": 10935803904,
+            "hit_rate": 0.84375
+          },
+          "first32": {
+            "hits": 8074,
+            "misses": 2166,
+            "bytes": 4512849920,
+            "hit_rate": 0.7884765625
+          }
+        }
+      }
+    },
+    "E4-PY-FIX-03": {
+      "hidden_prefill": 157,
+      "visible_request": {
+        "hits": 42710,
+        "misses": 10445,
+        "bytes": 21621587968,
+        "hit_rate": 0.8034992004515097
+      },
+      "observed_hit_rate": 0.8097827109397047,
+      "hit_error_pp": -0.6283510488194977,
+      "observed_bytes_including_probe": 21960000000.0,
+      "byte_error": 0.031746587978142005,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 41532,
+            "misses": 9348,
+            "bytes": 19345596416,
+            "hit_rate": 0.8162735849056604
+          },
+          "first32": {
+            "hits": 7691,
+            "misses": 2549,
+            "bytes": 5274181632,
+            "hit_rate": 0.75107421875
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 42786,
+            "misses": 8094,
+            "bytes": 16714399744,
+            "hit_rate": 0.8409198113207547
+          },
+          "first32": {
+            "hits": 8811,
+            "misses": 1429,
+            "bytes": 2923806720,
+            "hit_rate": 0.86044921875
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 43055,
+            "misses": 7825,
+            "bytes": 16146341888,
+            "hit_rate": 0.8462067610062893
+          },
+          "first32": {
+            "hits": 9016,
+            "misses": 1224,
+            "bytes": 2489876480,
+            "hit_rate": 0.88046875
+          }
+        }
+      }
+    },
+    "E4-AGENT-03": {
+      "hidden_prefill": 165,
+      "visible_request": {
+        "hits": 27693,
+        "misses": 7182,
+        "bytes": 14867816448,
+        "hit_rate": 0.7940645161290323
+      },
+      "observed_hit_rate": 0.8038709677419354,
+      "hit_error_pp": -0.9806451612903166,
+      "observed_bytes_including_probe": 15198600000.0,
+      "byte_error": 0.04637161001671197,
+      "decode_only": {
+        "P0": {
+          "full": {
+            "hits": 26423,
+            "misses": 6217,
+            "bytes": 12859244544,
+            "hit_rate": 0.8095281862745098
+          },
+          "first32": {
+            "hits": 7567,
+            "misses": 2673,
+            "bytes": 5562859520,
+            "hit_rate": 0.73896484375
+          }
+        },
+        "PG": {
+          "full": {
+            "hits": 27610,
+            "misses": 5030,
+            "bytes": 10375045120,
+            "hit_rate": 0.8458946078431373
+          },
+          "first32": {
+            "hits": 8714,
+            "misses": 1526,
+            "bytes": 3160465408,
+            "hit_rate": 0.8509765625
+          }
+        },
+        "PD": {
+          "full": {
+            "hits": 27860,
+            "misses": 4780,
+            "bytes": 9851158528,
+            "hit_rate": 0.8535539215686274
+          },
+          "first32": {
+            "hits": 8949,
+            "misses": 1291,
+            "bytes": 2665701376,
+            "hit_rate": 0.87392578125
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,2 +1,6 @@
 /report-data/** -text
 /report-data/**/*.mct binary
+/specialization/e4.md text eol=lf
+/specialization/validation.txt text eol=lf
+/qwen4_profiles.py text eol=lf
+/qwen4_validation.py text eol=lf

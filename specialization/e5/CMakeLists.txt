@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(qwen4_e5 LANGUAGES CXX)
+add_executable(e5 probe.cpp)
+target_include_directories(e5 PRIVATE "${LLAMA}/include" "${LLAMA}/ggml/include" "${LLAMA}/vendor")
+target_compile_features(e5 PRIVATE cxx_std_17)
+target_compile_options(e5 PRIVATE /utf-8 /bigobj)

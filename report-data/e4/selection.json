@@ -1,0 +1,167 @@
+{
+  "selected": {
+    "PY-GEN": {
+      "policy": "PD",
+      "file": "PY-GEN_PD.csv",
+      "sha256": "e1f609188b95c1444ceedb23be22aebcd408ee9192f07299c02f101af40429bf"
+    },
+    "PY-FIX": {
+      "policy": "PD",
+      "file": "PY-FIX_PD.csv",
+      "sha256": "1cfc867a49f61c2ce3061c13d4ba1b92fb4bf0ebc0336c37866dd31c867844b4"
+    },
+    "CPP": {
+      "policy": "PD",
+      "file": "CPP_PD.csv",
+      "sha256": "8638d6604e9ecff987ec6b7349db1f5f83fc2529c74f85ef48cffb73a96b7fa9"
+    },
+    "REVIEW": {
+      "policy": "PD",
+      "file": "REVIEW_PD.csv",
+      "sha256": "eef1df4b96bc38fd530439d5876f3015bae42415d116a911c28efcc9facf549c"
+    },
+    "AGENT": {
+      "policy": "PD",
+      "file": "AGENT_PD.csv",
+      "sha256": "eeb1e3eb48f60f078877705dba1584e5f9d2ede347620ed36db8ddf619da7ca7"
+    },
+    "LOG": {
+      "policy": "PD",
+      "file": "LOG_PD.csv",
+      "sha256": "76bd2518c6c236888f8cbf1eaa6d7a460daeafc8c1b8f2bd2a4861f6306b8c17"
+    },
+    "JSON": {
+      "policy": "PD",
+      "file": "JSON_PD.csv",
+      "sha256": "b0819c9a5735019148b29f1c994464c61af1ce2ccc9a7abc4820579a79b42abe"
+    },
+    "RU": {
+      "policy": "PD",
+      "file": "RU_PD.csv",
+      "sha256": "cae4bb6430b9fa2a4d6400d40dbc918766f0f6670fc3422790ad06e550a9f917"
+    },
+    "EN": {
+      "policy": "PD",
+      "file": "EN_PD.csv",
+      "sha256": "7d19b36ad91cd25e62d6a3f467e5e713789a43b1255effe5b5c208eb7a8a669e"
+    },
+    "MATH": {
+      "policy": "PD",
+      "file": "MATH_PD.csv",
+      "sha256": "025e03384dff24905862c23d6180262c760b366703367e4825a201571ddeb49e"
+    }
+  },
+  "unknown": {
+    "file": "PG.csv",
+    "sha256": "edfd6a1a447014ce2491a7cbc8be2434b1316b5894c3894e4ed822a01d5d8d4d"
+  },
+  "priority": [
+    "PY-FIX",
+    "AGENT"
+  ],
+  "primary": "selected vs PG",
+  "secondary": [
+    "P0",
+    "PR"
+  ],
+  "profile_index_sha256": "eacde4fa099efac9769393f8a98f021785b45692a75edda342538365bf2b6078",
+  "rules_sha256": "ae61904efcff30cb2e6e045c0959b9e11afd80fe9e5316e22d986fe73ba5cd80",
+  "primary_contrasts": [
+    {
+      "pair": [
+        5,
+        130
+      ],
+      "steps": [
+        1,
+        32
+      ],
+      "a": "Причина ошибки Python",
+      "b": "Бытовая причина",
+      "language": "EN",
+      "alternative": "greater"
+    },
+    {
+      "pair": [
+        32,
+        14
+      ],
+      "steps": [
+        9,
+        32
+      ],
+      "a": "Объяснение фрагмента",
+      "b": "Дословное повторение",
+      "alternative": "greater"
+    },
+    {
+      "pair": [
+        20,
+        78
+      ],
+      "steps": [
+        9,
+        32
+      ],
+      "a": "Причина ошибки функции",
+      "b": "Назначение исправленной функции",
+      "alternative": "greater"
+    },
+    {
+      "pair": [
+        7,
+        13
+      ],
+      "steps": [
+        25,
+        40
+      ],
+      "a": "Блок объяснения",
+      "b": "Блок кода в обменённых позициях",
+      "alternative": "greater"
+    },
+    {
+      "pair": [
+        1,
+        130
+      ],
+      "steps": [
+        1,
+        32
+      ],
+      "a": "Алгоритм на Python",
+      "b": "Тот же алгоритм на C++",
+      "alternative": "two-sided"
+    },
+    {
+      "pair": [
+        23,
+        128
+      ],
+      "steps": [
+        1,
+        8
+      ],
+      "a": "Заголовок Markdown",
+      "b": "Та же строка без разметки",
+      "alternative": "greater"
+    },
+    {
+      "pair": [
+        39,
+        65
+      ],
+      "steps": [
+        1,
+        8
+      ],
+      "relative_to": "heading",
+      "a": "Заголовок в начале",
+      "b": "Заголовок после 32 шагов",
+      "alternative": "greater"
+    }
+  ],
+  "revision": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+  "analysis_sha256": "30536d85dc21a5680c0ba8d86747c02afcf2a29807d6230878b42eb11db5a6b2",
+  "validation_sha256": "fb2ed24c71ed2522a02ac6bb0018adfadc268660a5fef398a8e99d25842de9ae"
+}

@@ -1,0 +1,45 @@
+{
+  "run": "qwen4_e4_20261216T162447Z",
+  "plan": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+  "screening": {
+    "scenarios": 80,
+    "families": 60,
+    "categories": {
+      "PY-GEN": 8,
+      "PY-FIX": 8,
+      "CPP": 8,
+      "REVIEW": 8,
+      "AGENT": 8,
+      "LOG": 8,
+      "JSON": 8,
+      "RU": 8,
+      "EN": 8,
+      "MATH": 8
+    },
+    "closed_sha256": "0bc52015e3503dcf8a7c91930770d130c75f5196bbd4c29259fa0bab90e024d3",
+    "conflicts": []
+  },
+  "hashes": {
+    "protocol.md": "76be0132b417a3f130e108b4b0a99931d38dd66bfd2078d68994d26ad2d68970",
+    "manifest.json": "4a67bf4473dd52af57b17f593feb1b2773c3690e464d3a6a64293bf637121470",
+    "closed.json": "0f9bbe885c6bd45670aeb2a7ed638e74acf482c8d94f744ad00c801bbaac2464",
+    "pilot.json": "aa988073e3f37d721f1b776ec6e525c0e8fe60c4cb75a53e34227e45ad01b747",
+    "open.txt": "9a749adb80a5fb938e2b900ab4da2f6972224bf63d98291f59e30f69e9b1aac1",
+    "qwen4_expert_cache.py": "980da16170eab1fd23b96a01f83ae1b7ae016b30dca8f2cf30a13d86a8a198d8",
+    "qwen4_specialization.py": "97a7f4aee59f084ae2c4a85fd80d054902383c99e284aa5014a47b4e2eb6cb4d",
+    "qwen4_pilot.py": "16131a0d0b9ceb3080b4f9c1044a5ddc0735745a61dc03fc7db530f9050e1b4f",
+    "qwen4_pilot_report.py": "b62784ba1f23fcfb38f4b315de33eabca8ba1d7a009778490f193524b065b878",
+    "qwen4_corpus.py": "52273b2ee009c33d7d630286e755dad19aa3ce6620cdbe149cc4db4f3508ebde",
+    "qwen4_e3.py": "3180c8825c8d3772216d27246836b2c6fe999f3b1519654235aff53247b772cc",
+    "validation.txt": "fb293e7822b5faf6d4a69bdc83cdeeb1cfe0caec46620040bf4cc4399f3a62ef",
+    "e4.md": "ae61904efcff30cb2e6e045c0959b9e11afd80fe9e5316e22d986fe73ba5cd80",
+    "qwen4_e4.py": "c37ffee185c2b6ee585d02450fc3407b8fe9b3060f3c7332b375b99867b60792",
+    "evidence.json": "47f8cf3de36ef33f95c860d0d86ae4b2e397cf9e690b186d66ff687063513452",
+    "preflight": "8e641e4197db84f33c0d0c12cfbeeb59f3720c19f37c04abb0fbe021c722953c"
+  },
+  "elapsed_s": 1687.297957,
+  "failures": 0,
+  "disk_bytes": 59211258,
+  "windows_sha256": "fb2ed24c71ed2522a02ac6bb0018adfadc268660a5fef398a8e99d25842de9ae",
+  "verified_events": true
+}

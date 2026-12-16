@@ -64,16 +64,16 @@ def check_windows(row):
     row["full"] = bytes(map(sum, zip(*row["counts"])))
 
 
-def collect(run, dest):
+def collect(run, dest, expected=300):
     manifest = p.read_json(run/"manifest.json")
-    for name, expected in manifest["hashes"].items():
+    for name, checksum in manifest["hashes"].items():
         path = run/"preflight.json" if name == "preflight" else run/"sources"/name
-        require(sha(path) == expected, f"Снимок изменён {name}")
+        require(sha(path) == checksum, f"Снимок изменён {name}")
     require(sha(run/"corpus.jsonl") == manifest["corpus_sha256"], "Контрольная сумма корпуса")
     jobs = p.rows(run/"corpus.jsonl")
     rows = p.rows(run/"validated.jsonl")
     accepted = {r["load_id"] for r in p.rows(run/"attempts.jsonl") if r["state"]=="accepted"}
-    require(len(jobs) == len(rows) == 300, "Требуются все 300 попыток")
+    require(len(jobs) == len(rows) == expected, f"Требуются все {expected} попыток")
     empty = e3.verify_controls(run)
     temp = dest/"windows.tmp"
     with gzip.open(temp,"wt",encoding="utf8",compresslevel=4) as f:
@@ -90,8 +90,8 @@ def collect(run, dest):
             portable["category"] = job["category"]
             portable["counts"] = [base64.b64encode(v).decode("ascii") for v in count_windows(records)]
             print(json.dumps(portable,separators=(",",":")),file=f)
-            if i%50 == 0:
-                p.q.say(f"Verified {i}/300")
+            if i%50 == 0 or i == expected:
+                p.q.say(f"Verified {i}/{expected}")
     temp.replace(dest/"windows.jsonl.gz")
     log = [r for r in p.rows(run/"attempts.jsonl") if r["family_id"] != "control"]
     elapsed = (datetime.fromisoformat(log[-1]["utc"])-datetime.fromisoformat(log[0]["utc"])).total_seconds()
@@ -101,13 +101,14 @@ def collect(run, dest):
          windows_sha256=sha(dest/"windows.jsonl.gz"),verified_events=True))
 
 
-def read_counts(source):
+def read_counts(source, jobs=None):
     evidence = p.read_json(source/"evidence.json")
     require(evidence["windows_sha256"] == sha(source/"windows.jsonl.gz"), "Изменены частоты окон")
     with gzip.open(source/"windows.jsonl.gz","rt",encoding="utf8") as f:
         rows = [json.loads(line) for line in f]
-    jobs = corpus.corpus()
-    require(len(rows) == len(jobs) == 300, "Размер карты")
+    if jobs is None:
+        jobs = corpus.corpus()
+    require(len(rows) == len(jobs) and jobs, "Размер карты")
     for row,job in zip(rows,jobs):
         require(all(row[k] == job[k] for k in ("prompt_sha256","category","family_id","variant_id"))
                 and row["steps"] == row["output"]-1, "Неверная задача или число шагов")

@@ -60,16 +60,16 @@ def form(category, alternate):
     return "Use a short Markdown list." if alternate else "Use prose without headings or lists."
 
 
-def source_cases():
+def source_cases(filename="open.txt", expected=18):
     cases = defaultdict(list)
-    for line in (STUDY/"open.txt").read_text(encoding="utf8").splitlines():
+    for line in (STUDY/filename).read_text(encoding="utf8").splitlines():
         if line.startswith("["):
             category = line.strip("[]")
         else:
             case, rubric = line.split("|")
             cases[category].append((case, rubric))
-    require(list(cases) == pilot.PLAN["classes"] and all(len(v) == 18 for v in cases.values()),
-            "Требуется десять классов по 18 семейств")
+    require(list(cases) == pilot.PLAN["classes"] and all(len(v) == expected for v in cases.values()),
+            f"Требуется десять классов по {expected} семейств")
     return cases
 
 
@@ -116,7 +116,7 @@ def conflicts(entries):
                 yield a,b
 
 
-def screen(jobs):
+def screen(jobs, validation=False):
     registry = read_json(STUDY/"closed.json")
     path = ROOT/"results/qwen4_specialization_v1/closed/corpus.jsonl"
     require(sha(path) == registry["sha256"], "Не совпал хеш закрытого корпуса")
@@ -125,9 +125,16 @@ def screen(jobs):
     others = [(j["family_id"],j["prompt"]) for j in pilot.make_corpus().values()]
     others.extend((r["family_id"],r["prompt"]) for r in pilot.rows(path))
     shared = {digest(text) for _,text in others}
-    require(len(jobs) == len({j["prompt_sha256"] for j in jobs}) == 300, "Дубликат в E3")
+    if validation:
+        others.extend(bodies)
+        others.extend((f"E2-{cat}", item["context"]) for cat,item in read_json(STUDY/"pilot.json").items())
+        shared.update(j["prompt_sha256"] for j in corpus())
+        bodies = [(f"E4-{cat}-{i:02}", case) for cat,items in source_cases("validation.txt",6).items()
+                  for i,(case,_) in enumerate(items,1)]
+    require(len(jobs) == len({j["prompt_sha256"] for j in jobs}) == (80 if validation else 300),
+            "Дубликат или неполный корпус")
     require(not any(j["prompt_sha256"] in shared for j in jobs), "Совпадение с другой выборкой")
-    bad = [(a,b) for a,b in conflicts(bodies+others) if a.startswith("E3-")]
+    bad = [(a,b) for a,b in conflicts(bodies+others) if a.startswith("E4-" if validation else "E3-")]
     require(not bad, f"Пересечение семейств по ID {bad}")
     return dict(scenarios=len(jobs), families=len(bodies), categories=Counter(j["category"] for j in jobs),
                 closed_sha256=registry["sha256"], conflicts=bad)

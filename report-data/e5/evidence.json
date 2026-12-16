@@ -1,0 +1,931 @@
+{
+  "run": "qwen4_e5_20261216T172128Z",
+  "manifest": {
+    "revision": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+    "env": {
+      "LLAMA_MOE_LAYER_MAJOR_BATCH": "0",
+      "LLAMA_MOE_CACHE_DIRECT_IO": "0",
+      "LLAMA_MOE_CACHE_WARM": "0",
+      "GGML_CUDA_DISABLE_FUSION": "1",
+      "GGML_CUDA_DISABLE_GRAPHS": "1",
+      "LLAMA_MOE_CACHE_TRACE": "routing.mct"
+    },
+    "ctx": 4096,
+    "epsilon": 1e-05,
+    "sources": {
+      "CMakeLists.txt": "041d0868968ca0e7ab77ec551c8735c37fb4254e3e94b6afad9db3c58f2c1815",
+      "open.tsv": "f483647f4f4351ee7e2bbf9e874c6fbd9e6e5132c683771effffe5ad7c54b1ec",
+      "probe.cpp": "62f6612751b56bf6b929ccfe75c360c6ea49f07e86aded4cc42cafdf26382d5e",
+      "rules.md": "de360c17a85d6a55d5ba70e647bac1d9bcfd60236da4c58c3c3299163970404f",
+      "qwen4_e5.py": "1807ca60bec1ee5c9183fdebec11c7734ab9d8f37de206398242f6af134f22e8",
+      "manifest.json": "4a67bf4473dd52af57b17f593feb1b2773c3690e464d3a6a64293bf637121470",
+      "protocol.md": "76be0132b417a3f130e108b4b0a99931d38dd66bfd2078d68994d26ad2d68970",
+      "windows.jsonl.gz": "9b78473d5c05099744c9f0627137fabe4af534968bb550b876e5693bdd665fe1"
+    },
+    "binaries": {
+      "e5.exe": "ca896ec64c2d4482cbbb563b2be3eb41e5263731fc38464017964e7dc67f3479",
+      "ggml-base.dll": "cd9f5bd7f63e2406194caf7012b6bee7527e00ef357328e777e5e17ef7261a01",
+      "ggml-cpu-alderlake.dll": "0fbc05e37544e4a740a7dbf091a4916ec1d5ba2888978c57c332ce0313fb0ad4",
+      "ggml-cpu-cannonlake.dll": "7a7ba66b8f4217578c711f99802c8ad339d212ef73231e11a5fb6e56f22b0576",
+      "ggml-cpu-cascadelake.dll": "fda780854f91c4a88e0417abcc200123142844d89cee8b7ca2d7d9a35aa9586e",
+      "ggml-cpu-haswell.dll": "77a8d9d15518cd2bae9c2e58d01e3d5612468e73429e8fed77abe47c5a77eb17",
+      "ggml-cpu-icelake.dll": "6b8ac2913e955216d2c7b2be4028f10911d614bafdf189e772acfaaed553c74e",
+      "ggml-cpu-sandybridge.dll": "11440f5e0875ecc6079f4918c56339d5b6751f34ae5ffd056daee872538394ac",
+      "ggml-cpu-skylakex.dll": "d22deef7613b31283f23f7161fde8c7ceeb1a0fd5b20999dcbe01c95f96af7bd",
+      "ggml-cpu-sse42.dll": "f24c9c417a5472a9664e3a7997edfc58500ce736bff6ed255b361f0c572ae187",
+      "ggml-cpu-x64.dll": "81501f7d66c65b5dd018af4bd15fb77fc8fb3a0c2df91f44f4513c7946e2dff2",
+      "ggml-cuda.dll": "19e945da8cb86d8ce1591cdbad0e31e18cc9e56b2de7794427befa79bf964961",
+      "ggml-rpc.dll": "20de9e85e4e9b956c40b3ed19d8c3f6f41a095ddf0ef276a5de883cb1f262b49",
+      "ggml.dll": "206444c2fc2685f4f80912f7b9ada824457b8caeef31d2e2efcfaa7bced30caa",
+      "llama.dll": "2fff3a1761719399ef394a13d6e2f97fd30e0a873dec629df96d47509bb3bbd3"
+    },
+    "started": 1797441704.3820138,
+    "utc": "2026-12-16T17:21:44.382013+00:00"
+  },
+  "files": {
+    "heading_mask": {
+      "count": 27,
+      "hashes": {
+        "engine.log": "a73a3c9b26d15c8bfa25c0286225c68641f8fa5f9f0ab982166c38c055949da6",
+        "jobs.jsonl": "13aa799453d0befcbfa86a0401a91a8692ca81dcd68a90028206e18c653dd8ab",
+        "outputs.jsonl": "3520c5dc0f4091f91de60b67b35fba5f32f0bee734882a6556052b22e88b7a85",
+        "process.json": "e68e3b0a9c0c7b83dfe1511f91bd87db4487357ecdff5ca0c57023b56f40931c",
+        "routing.mct": "1cd31c0b97143fff7bf1d62ebf381ffc684d366e07bee8c8f6d67a14ac4a6663"
+      }
+    },
+    "heading_observe": {
+      "count": 36,
+      "hashes": {
+        "engine.log": "9ed5d1d3f5042e540c8a37695dea6788edccef2dd84c3c9596fede435c01b994",
+        "jobs.jsonl": "00e01c929f13d6d203c184d816fb12a91b6ed37073095ad10737e73bf02c8e1d",
+        "outputs.jsonl": "2362f65e22ada3c30b0b2350ec24f917d867014783f120c71534b9aa10439d82",
+        "process.json": "d63c7c8614e9dc8e41277a5b9372c8c3f14cd54be5b39c574022e532df9732c8",
+        "routing.mct": "49639042441ac6d44fadc590850a846b8f330570e2fee37d2a7ce4a28636599b"
+      }
+    },
+    "heading_stock": {
+      "count": 36,
+      "hashes": {
+        "engine.log": "10e3efba4548f30903a8a8044d30713437a81567a23d2b8ea92106c0d8ee2243",
+        "jobs.jsonl": "00e01c929f13d6d203c184d816fb12a91b6ed37073095ad10737e73bf02c8e1d",
+        "outputs.jsonl": "f6620adcffc09f220fd758f830e082bc26378b76b436b365c7985d102819b6e3",
+        "process.json": "2e37b1c599d68c9fe7cafc91fcad3d7ba32228111c913a80d1d6ff7838d340f8",
+        "routing.mct": "49639042441ac6d44fadc590850a846b8f330570e2fee37d2a7ce4a28636599b"
+      }
+    },
+    "interventions": {
+      "count": 243,
+      "hashes": {
+        "engine.log": "05b14ae25e222e6b3bc4cf054822f48a8be74803deb858c63177b4eda420c998",
+        "jobs.jsonl": "00225f414e77f18044930910b60846d96f25c634e781b5b4209dda69a5da5436",
+        "outputs.jsonl": "1d410c355a4ba9b9018ce1f85da5c06804b758736f0aaac8eb1d614152c3410c",
+        "process.json": "0079e212cde1550d29628cc9cb2ae95016fce45357ee878f7c95b6bce95b3301",
+        "routing.mct": "99c41f13731a7844a4929e8de31caed60e7ac02d9d7dd0d4688c4843335f766f"
+      }
+    },
+    "observe": {
+      "count": 52,
+      "hashes": {
+        "engine.log": "7f09c8b1c1fc0a7c4675f545e7ce0de4e4eafd491fe4f5743a9541fc676820cb",
+        "jobs.jsonl": "f61cfec460a0ac97f18cdce6fe0bf7502c0d7797706530d2417aca4c00ba74cd",
+        "outputs.jsonl": "eb23a1defc905057a6eb46b5425d5f0be59746445ac219cfc5e7a904d417dda0",
+        "process.json": "aad9a951ff79079b94c9fc741993fa3d45c03b771c76d62fd47a18b7750ec9a0",
+        "routing.mct": "7cb4f1d17051ec9fb69789d722a48063a28a03353f9f23f45d9bbadf54530e92"
+      }
+    },
+    "remaining": {
+      "count": 144,
+      "hashes": {
+        "engine.log": "d5f0ef295dd19017698a75564083b023573284d5371b6653aae88cded7fa578d",
+        "jobs.jsonl": "626a0f2668abd2239f6d93b52ec87314c3282e920e3ba3c737716f2476663583",
+        "outputs.jsonl": "2e9258b7d16500c465bf647f65da1cf188efcde5753336a9d3c6d63891a446d6",
+        "process.json": "b79620cb8fa6478e798c249326373df1ec8cb449ace4b09d3acb85445c2d9d20",
+        "routing.mct": "0dd5f9fb16cd25c68cb90abc82ba70b93c2efd194f2df01365c50adaeb3af1e5"
+      }
+    },
+    "stock": {
+      "count": 52,
+      "hashes": {
+        "engine.log": "163d9f4fd5bb684b1f53ca0609e530bf9fb4380b2c5bfd1132492ead49982b4a",
+        "jobs.jsonl": "f61cfec460a0ac97f18cdce6fe0bf7502c0d7797706530d2417aca4c00ba74cd",
+        "outputs.jsonl": "8fb40429f2beeea5638f0ee4e52862846d9cf6bafad6f142145dcbfb0b5c29d4",
+        "process.json": "80aeddbd21981920eb4ad6b4ed5ebf25c43951ba0ab3a08f4c97f229b0f9521d",
+        "routing.mct": "7cb4f1d17051ec9fb69789d722a48063a28a03353f9f23f45d9bbadf54530e92"
+      }
+    }
+  },
+  "primary": {
+    "targets": [
+      {
+        "layer": 5,
+        "a": 130,
+        "category": "PY-FIX",
+        "controls": [
+          16,
+          102,
+          235,
+          86,
+          62
+        ],
+        "blocks": [
+          {
+            "index": 0,
+            "family": "PY-FIX-01",
+            "group": "own",
+            "layer": 5,
+            "a": 130,
+            "b": 102,
+            "absent": 0,
+            "distance": 0.5018713715106686,
+            "norm_ratio": 1.1462355036329892,
+            "weight_ratio": 1.1922054848969341,
+            "matched": true
+          },
+          {
+            "index": 2,
+            "family": "PY-FIX-03",
+            "group": "own",
+            "layer": 5,
+            "a": 130,
+            "b": 62,
+            "absent": 0,
+            "distance": 0.6310498167552246,
+            "norm_ratio": 1.0022153735343395,
+            "weight_ratio": 1.4646476056568531,
+            "matched": true
+          },
+          {
+            "index": 7,
+            "family": "PY-FIX-08",
+            "group": "own",
+            "layer": 5,
+            "a": 130,
+            "b": 235,
+            "absent": 0,
+            "distance": 0.5514497330899111,
+            "norm_ratio": 0.9581666137361466,
+            "weight_ratio": 1.4225714799218148,
+            "matched": true
+          },
+          {
+            "index": 18,
+            "family": "LOG-05",
+            "group": "other",
+            "layer": 5,
+            "a": 130,
+            "b": 16,
+            "absent": 0,
+            "distance": 0.4820464718444143,
+            "norm_ratio": 1.1675478922691753,
+            "weight_ratio": 1.1498606267605287,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-FIX-01",
+          "PY-FIX-03",
+          "PY-FIX-05",
+          "PY-FIX-06",
+          "PY-FIX-08",
+          "PY-GEN-01",
+          "PY-GEN-02",
+          "PY-GEN-03",
+          "PY-GEN-04",
+          "PY-GEN-05",
+          "PY-GEN-06",
+          "LOG-01",
+          "LOG-03",
+          "LOG-04",
+          "LOG-05",
+          "LOG-06"
+        ],
+        "eligible": {
+          "own": 8,
+          "other": 18
+        }
+      },
+      {
+        "layer": 32,
+        "a": 14,
+        "category": "PY-FIX",
+        "controls": [
+          3,
+          241,
+          40,
+          8,
+          128
+        ],
+        "blocks": [
+          {
+            "index": 4,
+            "family": "PY-FIX-05",
+            "group": "own",
+            "layer": 32,
+            "a": 14,
+            "b": 40,
+            "absent": 0,
+            "distance": 0.387843844612527,
+            "norm_ratio": 1.0487991960407008,
+            "weight_ratio": 0.982184864318528,
+            "matched": true
+          },
+          {
+            "index": 7,
+            "family": "PY-FIX-08",
+            "group": "own",
+            "layer": 32,
+            "a": 14,
+            "b": 3,
+            "absent": 0,
+            "distance": 0.2585954296807802,
+            "norm_ratio": 1.0282079735016862,
+            "weight_ratio": 1.0057946989450453,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-FIX-01",
+          "PY-FIX-02",
+          "PY-FIX-04",
+          "PY-FIX-05",
+          "PY-FIX-07",
+          "PY-FIX-08"
+        ],
+        "eligible": {
+          "own": 8,
+          "other": 18
+        }
+      },
+      {
+        "layer": 20,
+        "a": 78,
+        "category": "PY-FIX",
+        "controls": [
+          145,
+          231,
+          187,
+          212,
+          200
+        ],
+        "blocks": [
+          {
+            "index": 1,
+            "family": "PY-FIX-02",
+            "group": "own",
+            "layer": 20,
+            "a": 78,
+            "b": 145,
+            "absent": 0,
+            "distance": 0.18703809792715773,
+            "norm_ratio": 0.9742815283093595,
+            "weight_ratio": 0.9856486304270805,
+            "matched": true
+          },
+          {
+            "index": 3,
+            "family": "PY-FIX-04",
+            "group": "own",
+            "layer": 20,
+            "a": 78,
+            "b": 187,
+            "absent": 0,
+            "distance": 0.3430301895053113,
+            "norm_ratio": 1.151310112502657,
+            "weight_ratio": 1.1006266146474812,
+            "matched": true
+          },
+          {
+            "index": 6,
+            "family": "PY-FIX-07",
+            "group": "own",
+            "layer": 20,
+            "a": 78,
+            "b": 187,
+            "absent": 0,
+            "distance": 0.4269754963754016,
+            "norm_ratio": 0.9410295830878569,
+            "weight_ratio": 0.7710941533362977,
+            "matched": true
+          },
+          {
+            "index": 16,
+            "family": "LOG-03",
+            "group": "other",
+            "layer": 20,
+            "a": 78,
+            "b": 212,
+            "absent": 0,
+            "distance": 0.540642992964287,
+            "norm_ratio": 1.303989908915432,
+            "weight_ratio": 1.1107943379470953,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-FIX-01",
+          "PY-FIX-02",
+          "PY-FIX-03",
+          "PY-FIX-04",
+          "PY-FIX-05",
+          "PY-FIX-06",
+          "PY-FIX-07",
+          "PY-FIX-08",
+          "PY-GEN-03",
+          "PY-GEN-06",
+          "LOG-03"
+        ],
+        "eligible": {
+          "own": 8,
+          "other": 18
+        }
+      },
+      {
+        "layer": 7,
+        "a": 13,
+        "category": "PY-FIX",
+        "controls": [
+          21,
+          84,
+          193,
+          76,
+          69
+        ],
+        "blocks": [
+          {
+            "index": 0,
+            "family": "PY-FIX-01",
+            "group": "own",
+            "layer": 7,
+            "a": 13,
+            "b": 76,
+            "absent": 0,
+            "distance": 0.3071545438610271,
+            "norm_ratio": 0.9174892920965917,
+            "weight_ratio": 1.113875894001904,
+            "matched": true
+          },
+          {
+            "index": 7,
+            "family": "PY-FIX-08",
+            "group": "own",
+            "layer": 7,
+            "a": 13,
+            "b": 21,
+            "absent": 0,
+            "distance": 0.2101288135181434,
+            "norm_ratio": 1.0412569369109568,
+            "weight_ratio": 0.9737071563424514,
+            "matched": true
+          },
+          {
+            "index": 12,
+            "family": "PY-GEN-05",
+            "group": "other",
+            "layer": 7,
+            "a": 13,
+            "b": 84,
+            "absent": 0,
+            "distance": 0.26451121228851604,
+            "norm_ratio": 1.1568267040043319,
+            "weight_ratio": 1.034835215893306,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-FIX-01",
+          "PY-FIX-02",
+          "PY-FIX-03",
+          "PY-FIX-04",
+          "PY-FIX-05",
+          "PY-FIX-06",
+          "PY-FIX-08",
+          "PY-GEN-04",
+          "PY-GEN-05"
+        ],
+        "eligible": {
+          "own": 8,
+          "other": 18
+        }
+      },
+      {
+        "layer": 1,
+        "a": 130,
+        "category": "PY-GEN",
+        "controls": [
+          0,
+          200,
+          13,
+          14,
+          144
+        ],
+        "blocks": [
+          {
+            "index": 9,
+            "family": "PY-GEN-02",
+            "group": "own",
+            "layer": 1,
+            "a": 130,
+            "b": 14,
+            "absent": 0,
+            "distance": 0.4337341913801943,
+            "norm_ratio": 1.2419274044909392,
+            "weight_ratio": 1.0357493926858583,
+            "matched": true
+          },
+          {
+            "index": 14,
+            "family": "LOG-01",
+            "group": "other",
+            "layer": 1,
+            "a": 130,
+            "b": 13,
+            "absent": 0,
+            "distance": 0.47198413336184053,
+            "norm_ratio": 1.0665740372469108,
+            "weight_ratio": 1.2487159575770108,
+            "matched": true
+          },
+          {
+            "index": 15,
+            "family": "LOG-02",
+            "group": "other",
+            "layer": 1,
+            "a": 130,
+            "b": 0,
+            "absent": 1,
+            "distance": 0.7132252684920368,
+            "norm_ratio": 0.6893951697085522,
+            "weight_ratio": 0.7818082695012301,
+            "matched": true
+          },
+          {
+            "index": 16,
+            "family": "LOG-03",
+            "group": "other",
+            "layer": 1,
+            "a": 130,
+            "b": 13,
+            "absent": 0,
+            "distance": 0.3326518932159517,
+            "norm_ratio": 0.9667017602499334,
+            "weight_ratio": 1.1200462486830582,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-GEN-01",
+          "PY-GEN-02",
+          "PY-GEN-03",
+          "PY-GEN-05",
+          "LOG-01",
+          "LOG-02",
+          "LOG-03",
+          "LOG-04",
+          "LOG-05",
+          "LOG-06"
+        ],
+        "eligible": {
+          "own": 6,
+          "other": 20
+        }
+      },
+      {
+        "layer": 23,
+        "a": 128,
+        "category": "LOG",
+        "controls": [],
+        "blocks": [],
+        "active": [],
+        "eligible": {
+          "own": 6,
+          "other": 20
+        }
+      },
+      {
+        "layer": 39,
+        "a": 65,
+        "category": "LOG",
+        "controls": [
+          209,
+          33,
+          218,
+          210,
+          22
+        ],
+        "blocks": [
+          {
+            "index": 15,
+            "family": "LOG-02",
+            "group": "own",
+            "layer": 39,
+            "a": 65,
+            "b": 33,
+            "absent": 0,
+            "distance": 0.3561234956126252,
+            "norm_ratio": 0.9947757894251406,
+            "weight_ratio": 1.3814142777892475,
+            "matched": true
+          },
+          {
+            "index": 18,
+            "family": "LOG-05",
+            "group": "own",
+            "layer": 39,
+            "a": 65,
+            "b": 33,
+            "absent": 0,
+            "distance": 0.3834764719685512,
+            "norm_ratio": 0.9644767310351269,
+            "weight_ratio": 1.3764794576054769,
+            "matched": true
+          },
+          {
+            "index": 19,
+            "family": "LOG-06",
+            "group": "own",
+            "layer": 39,
+            "a": 65,
+            "b": 209,
+            "absent": 0,
+            "distance": 0.34365030838573785,
+            "norm_ratio": 0.8420428508961988,
+            "weight_ratio": 1.134948238744227,
+            "matched": true
+          }
+        ],
+        "active": [
+          "LOG-02",
+          "LOG-05",
+          "LOG-06"
+        ],
+        "eligible": {
+          "own": 6,
+          "other": 20
+        }
+      },
+      {
+        "layer": 33,
+        "a": 168,
+        "category": "PY-FIX",
+        "controls": [
+          46,
+          178,
+          225,
+          167,
+          195
+        ],
+        "blocks": [
+          {
+            "index": 1,
+            "family": "PY-FIX-02",
+            "group": "own",
+            "layer": 33,
+            "a": 168,
+            "b": 195,
+            "absent": 0,
+            "distance": 0.8529568972461095,
+            "norm_ratio": 1.5929583067672226,
+            "weight_ratio": 1.3780884706864938,
+            "matched": true
+          },
+          {
+            "index": 4,
+            "family": "PY-FIX-05",
+            "group": "own",
+            "layer": 33,
+            "a": 168,
+            "b": 178,
+            "absent": 0,
+            "distance": 0.22594642194853837,
+            "norm_ratio": 0.8068531087098255,
+            "weight_ratio": 0.9921702623207326,
+            "matched": true
+          },
+          {
+            "index": 8,
+            "family": "PY-GEN-01",
+            "group": "other",
+            "layer": 33,
+            "a": 168,
+            "b": 195,
+            "absent": 0,
+            "distance": 0.1654080838986204,
+            "norm_ratio": 1.092836402142648,
+            "weight_ratio": 1.0100147119765328,
+            "matched": true
+          },
+          {
+            "index": 18,
+            "family": "LOG-05",
+            "group": "other",
+            "layer": 33,
+            "a": 168,
+            "b": 46,
+            "absent": 0,
+            "distance": 0.21296310455564055,
+            "norm_ratio": 0.9997132733391666,
+            "weight_ratio": 1.1412461520518788,
+            "matched": true
+          }
+        ],
+        "active": [
+          "PY-FIX-02",
+          "PY-FIX-03",
+          "PY-FIX-04",
+          "PY-FIX-05",
+          "PY-FIX-06",
+          "PY-FIX-07",
+          "PY-FIX-08",
+          "PY-GEN-01",
+          "PY-GEN-02",
+          "PY-GEN-03",
+          "PY-GEN-04",
+          "PY-GEN-05",
+          "PY-GEN-06",
+          "LOG-05"
+        ],
+        "eligible": {
+          "own": 8,
+          "other": 18
+        }
+      },
+      {
+        "layer": 20,
+        "a": 74,
+        "category": "MATH",
+        "controls": [
+          127,
+          97,
+          237,
+          202,
+          0
+        ],
+        "blocks": [
+          {
+            "index": 20,
+            "family": "MATH-01",
+            "group": "own",
+            "layer": 20,
+            "a": 74,
+            "b": 97,
+            "absent": 1,
+            "distance": 0.4006714565057091,
+            "norm_ratio": 1.427733759936545,
+            "weight_ratio": 1.0127188128918203,
+            "matched": true
+          },
+          {
+            "index": 21,
+            "family": "MATH-02",
+            "group": "own",
+            "layer": 20,
+            "a": 74,
+            "b": 202,
+            "absent": 0,
+            "distance": 0.26072608860409274,
+            "norm_ratio": 0.894335156260653,
+            "weight_ratio": 0.9107417932350573,
+            "matched": true
+          },
+          {
+            "index": 22,
+            "family": "MATH-03",
+            "group": "own",
+            "layer": 20,
+            "a": 74,
+            "b": 127,
+            "absent": 0,
+            "distance": 0.5065484994680279,
+            "norm_ratio": 1.0698000527163491,
+            "weight_ratio": 1.4931415014126006,
+            "matched": true
+          }
+        ],
+        "active": [
+          "MATH-01",
+          "MATH-02",
+          "MATH-03",
+          "MATH-04",
+          "MATH-05",
+          "MATH-06"
+        ],
+        "eligible": {
+          "own": 6,
+          "other": 20
+        }
+      }
+    ],
+    "utc": "2026-12-16T17:23:23.331766+00:00",
+    "script": "a8e3a86851c7bf9e537fcd7c8d15e0e1fb6e90346b364637051a9a15f06b7fe5",
+    "observation": "eb23a1defc905057a6eb46b5425d5f0be59746445ac219cfc5e7a904d417dda0"
+  },
+  "heading": {
+    "utc": "2026-12-16T17:25:25.344411+00:00",
+    "targets": [
+      {
+        "layer": 23,
+        "a": 128,
+        "category": "LOG",
+        "controls": [
+          23,
+          200,
+          59,
+          147,
+          46
+        ],
+        "blocks": [
+          {
+            "index": 0,
+            "family": "LOG-01",
+            "group": "own",
+            "layer": 23,
+            "a": 128,
+            "b": 46,
+            "absent": 0,
+            "distance": 0.10857678104424287,
+            "norm_ratio": 1.0004510897171848,
+            "weight_ratio": 0.9741584113318064,
+            "matched": true
+          },
+          {
+            "index": 6,
+            "family": "LOG-03",
+            "group": "own",
+            "layer": 23,
+            "a": 128,
+            "b": 46,
+            "absent": 0,
+            "distance": 0.18652333462001994,
+            "norm_ratio": 0.9568242017238118,
+            "weight_ratio": 1.0623073508332164,
+            "matched": true
+          },
+          {
+            "index": 10,
+            "family": "LOG-04",
+            "group": "own",
+            "layer": 23,
+            "a": 128,
+            "b": 59,
+            "absent": 0,
+            "distance": 0.6518227047518432,
+            "norm_ratio": 1.5262242867418776,
+            "weight_ratio": 1.092805265322397,
+            "matched": true
+          }
+        ],
+        "active": [
+          "LOG-01",
+          "LOG-01",
+          "LOG-03",
+          "LOG-04",
+          "LOG-04",
+          "LOG-05",
+          "LOG-06"
+        ],
+        "eligible": {
+          "own": 18,
+          "other": 0
+        }
+      }
+    ]
+  },
+  "extension": {
+    "utc": "2026-12-16T17:24:44.421395+00:00",
+    "script_sha256": "b5f4b81845b2a4090be9b334a82348fe147cdc3022643ea38802be3394258895",
+    "headings": [
+      {
+        "family": "LOG-01",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nLocale heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Locale fallback diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-01",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nLocale heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Locale fallback diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-01",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nLocale heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Locale fallback diagnosis",
+        "position": 3
+      },
+      {
+        "family": "LOG-02",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nVersion heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Snapshot version mismatch diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-02",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nVersion heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Snapshot version mismatch diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-02",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nVersion heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Snapshot version mismatch diagnosis",
+        "position": 3
+      },
+      {
+        "family": "LOG-03",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nQueue heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Paused worker diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-03",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nQueue heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Paused worker diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-03",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nQueue heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Paused worker diagnosis",
+        "position": 3
+      },
+      {
+        "family": "LOG-04",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nChecksum heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Checksum mismatch diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-04",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nChecksum heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Checksum mismatch diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-04",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nChecksum heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Checksum mismatch diagnosis",
+        "position": 3
+      },
+      {
+        "family": "LOG-05",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nTests heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Test results diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-05",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nTests heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Test results diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-05",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nTests heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## Test results diagnosis",
+        "position": 3
+      },
+      {
+        "family": "LOG-06",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEncoding heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## ASCII decoding errors diagnosis",
+        "position": 1
+      },
+      {
+        "family": "LOG-06",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEncoding heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## ASCII decoding errors diagnosis",
+        "position": 2
+      },
+      {
+        "family": "LOG-06",
+        "prompt": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEncoding heading<|im_end|>\n<|im_start|>assistant\n<think></think>",
+        "answer": "## ASCII decoding errors diagnosis",
+        "position": 3
+      }
+    ],
+    "extra": 144,
+    "selection": "first active position per family, max three"
+  },
+  "gate": {
+    "repetitions": 2,
+    "prefixes": 26,
+    "max_delta": {
+      "logit": 0.0,
+      "margin": 0.0,
+      "nll": 0.0
+    },
+    "route_changes": 0,
+    "rank_changes": 0
+  },
+  "heading_gate": {
+    "prefixes": 18,
+    "repetitions": 2,
+    "route_changes": 0,
+    "max_delta": {
+      "logit": 0.0,
+      "margin": 0.0,
+      "nll": 0.0
+    }
+  },
+  "measurements_sha256": "8dffa6064d21517bc39c317d4c131f3eef31595f0b4ec256a616072e98a01dda"
+}

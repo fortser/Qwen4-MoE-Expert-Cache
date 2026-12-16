@@ -1,0 +1,412 @@
+{
+  "passes": 590,
+  "blocks": 78,
+  "full_blocks": 30,
+  "sensitive": 78,
+  "max_recovery_error": 0.0,
+  "targets": {
+    "primary-5-130": {
+      "category": "PY-FIX",
+      "active": 16,
+      "groups": {
+        "own": {
+          "eligible": 8,
+          "measured": 5,
+          "matched": 3,
+          "conditional": 0.0035680401816826192,
+          "marginal": 0.002230025113551637,
+          "worse": 4,
+          "better": 1,
+          "difference": {
+            "mean": -0.022345116155444582,
+            "ci95": [
+              -0.11610402624422278,
+              0.0415210475210408
+            ]
+          },
+          "interaction": {
+            "mean": 0.009450932040653726,
+            "ci95": [
+              -0.0028947424433205526,
+              0.018793530206000497
+            ]
+          }
+        },
+        "other": {
+          "eligible": 18,
+          "measured": 11,
+          "matched": 1,
+          "conditional": 0.008146793135297063,
+          "marginal": 0.0049785958049037606,
+          "worse": 6,
+          "better": 5,
+          "difference": {
+            "mean": 0.576531478133326,
+            "ci95": null
+          },
+          "interaction": {
+            "mean": 0.11942508728784063,
+            "ci95": null
+          }
+        }
+      }
+    },
+    "primary-32-14": {
+      "category": "PY-FIX",
+      "active": 6,
+      "groups": {
+        "own": {
+          "eligible": 8,
+          "measured": 6,
+          "matched": 2,
+          "conditional": 0.12173233687385476,
+          "marginal": 0.09129925265539107,
+          "worse": 5,
+          "better": 1,
+          "difference": {
+            "mean": 0.02870786338172593,
+            "ci95": [
+              0.006093459797632761,
+              0.0513222669658191
+            ]
+          },
+          "interaction": {
+            "mean": 0.050011061069410445,
+            "ci95": [
+              -0.0019387039387801508,
+              0.10196082607760104
+            ]
+          }
+        },
+        "other": {
+          "eligible": 18,
+          "measured": 0,
+          "matched": 0,
+          "conditional": null,
+          "marginal": 0.0,
+          "worse": 0,
+          "better": 0
+        }
+      }
+    },
+    "primary-20-78": {
+      "category": "PY-FIX",
+      "active": 11,
+      "groups": {
+        "own": {
+          "eligible": 8,
+          "measured": 8,
+          "matched": 3,
+          "conditional": -0.035855721663861306,
+          "marginal": -0.035855721663861306,
+          "worse": 2,
+          "better": 6,
+          "difference": {
+            "mean": -0.04876352137037543,
+            "ci95": [
+              -0.18607551597456862,
+              0.029238756275439926
+            ]
+          },
+          "interaction": {
+            "mean": 0.043070900441743255,
+            "ci95": [
+              -0.1324522042632097,
+              0.2846546469988134
+            ]
+          }
+        },
+        "other": {
+          "eligible": 18,
+          "measured": 3,
+          "matched": 1,
+          "conditional": -0.1283628915381184,
+          "marginal": -0.021393815256353064,
+          "worse": 1,
+          "better": 2,
+          "difference": {
+            "mean": -0.08905637391458754,
+            "ci95": null
+          },
+          "interaction": {
+            "mean": 0.29681555028579965,
+            "ci95": null
+          }
+        }
+      }
+    },
+    "primary-7-13": {
+      "category": "PY-FIX",
+      "active": 9,
+      "groups": {
+        "own": {
+          "eligible": 8,
+          "measured": 7,
+          "matched": 2,
+          "conditional": 0.04229906539954647,
+          "marginal": 0.03701168222460316,
+          "worse": 4,
+          "better": 3,
+          "difference": {
+            "mean": -0.005526807915570586,
+            "ci95": [
+              -0.009415620107191103,
+              -0.0016379957239500698
+            ]
+          },
+          "interaction": {
+            "mean": -0.026431564001631713,
+            "ci95": [
+              -0.052449516635128646,
+              -0.00041361136813478083
+            ]
+          }
+        },
+        "other": {
+          "eligible": 18,
+          "measured": 2,
+          "matched": 1,
+          "conditional": 0.025013569105745148,
+          "marginal": 0.0027792854561939054,
+          "worse": 1,
+          "better": 1,
+          "difference": {
+            "mean": 0.06218530973344372,
+            "ci95": null
+          },
+          "interaction": {
+            "mean": 0.027203474837047992,
+            "ci95": null
+          }
+        }
+      }
+    },
+    "primary-1-130": {
+      "category": "PY-GEN",
+      "active": 10,
+      "groups": {
+        "own": {
+          "eligible": 6,
+          "measured": 4,
+          "matched": 1,
+          "conditional": -0.0821104882972774,
+          "marginal": -0.05474032553151827,
+          "worse": 0,
+          "better": 4,
+          "difference": {
+            "mean": -0.03582205695839491,
+            "ci95": null
+          },
+          "interaction": {
+            "mean": 0.12718795814276262,
+            "ci95": null
+          }
+        },
+        "other": {
+          "eligible": 20,
+          "measured": 6,
+          "matched": 3,
+          "conditional": -0.15595738591804734,
+          "marginal": -0.046787215775414205,
+          "worse": 3,
+          "better": 3,
+          "difference": {
+            "mean": -0.020972241889298953,
+            "ci95": [
+              -0.17582297452758766,
+              0.14701249903821534
+            ]
+          },
+          "interaction": {
+            "mean": 0.22109257935583906,
+            "ci95": [
+              -0.22046976317655265,
+              0.9527287296488183
+            ]
+          }
+        }
+      }
+    },
+    "primary-23-128": {
+      "category": "LOG",
+      "active": 0,
+      "groups": {
+        "own": {
+          "eligible": 6,
+          "measured": 0,
+          "matched": 0,
+          "conditional": null,
+          "marginal": 0.0,
+          "worse": 0,
+          "better": 0
+        },
+        "other": {
+          "eligible": 20,
+          "measured": 0,
+          "matched": 0,
+          "conditional": null,
+          "marginal": 0.0,
+          "worse": 0,
+          "better": 0
+        }
+      }
+    },
+    "primary-39-65": {
+      "category": "LOG",
+      "active": 3,
+      "groups": {
+        "own": {
+          "eligible": 6,
+          "measured": 3,
+          "matched": 3,
+          "conditional": 0.03430740944572245,
+          "marginal": 0.017153704722861225,
+          "worse": 2,
+          "better": 1,
+          "difference": {
+            "mean": 0.044570172590129666,
+            "ci95": [
+              0.0024193047196163775,
+              0.1190388416392949
+            ]
+          },
+          "interaction": {
+            "mean": -0.007814580550324024,
+            "ci95": [
+              -0.04160334886010375,
+              0.025316551187533065
+            ]
+          }
+        },
+        "other": {
+          "eligible": 20,
+          "measured": 0,
+          "matched": 0,
+          "conditional": null,
+          "marginal": 0.0,
+          "worse": 0,
+          "better": 0
+        }
+      }
+    },
+    "primary-33-168": {
+      "category": "PY-FIX",
+      "active": 14,
+      "groups": {
+        "own": {
+          "eligible": 8,
+          "measured": 7,
+          "matched": 2,
+          "conditional": -0.01614647449368789,
+          "marginal": -0.014128165181976904,
+          "worse": 2,
+          "better": 5,
+          "difference": {
+            "mean": -0.03877225001411766,
+            "ci95": [
+              -0.051883351050172166,
+              -0.025661148978063153
+            ]
+          },
+          "interaction": {
+            "mean": -0.0064253538806280375,
+            "ci95": [
+              -0.011850541364516687,
+              -0.0010001663967393881
+            ]
+          }
+        },
+        "other": {
+          "eligible": 18,
+          "measured": 7,
+          "matched": 2,
+          "conditional": -0.03184146660236057,
+          "marginal": -0.012382792567584665,
+          "worse": 3,
+          "better": 4,
+          "difference": {
+            "mean": -0.011215055326825762,
+            "ci95": [
+              -0.14592198854092686,
+              0.12349187788727534
+            ]
+          },
+          "interaction": {
+            "mean": -0.1395399875467529,
+            "ci95": [
+              -0.21782846046956195,
+              -0.06125151462394385
+            ]
+          }
+        }
+      }
+    },
+    "primary-20-74": {
+      "category": "MATH",
+      "active": 6,
+      "groups": {
+        "own": {
+          "eligible": 6,
+          "measured": 6,
+          "matched": 3,
+          "conditional": 0.008854889787418921,
+          "marginal": 0.008854889787418921,
+          "worse": 5,
+          "better": 1,
+          "difference": {
+            "mean": 0.01371923717702117,
+            "ci95": [
+              0.008189261544476523,
+              0.02158874803528832
+            ]
+          },
+          "interaction": {
+            "mean": -0.0033942200967539784,
+            "ci95": [
+              -0.023994459857423323,
+              0.009800032024585903
+            ]
+          }
+        },
+        "other": {
+          "eligible": 20,
+          "measured": 0,
+          "matched": 0,
+          "conditional": null,
+          "marginal": 0.0,
+          "worse": 0,
+          "better": 0
+        }
+      }
+    },
+    "heading-23-128": {
+      "category": "LOG",
+      "active": 7,
+      "groups": {
+        "own": {
+          "eligible": 18,
+          "measured": 3,
+          "matched": 3,
+          "conditional": -0.07773247374683064,
+          "marginal": null,
+          "worse": 1,
+          "better": 2,
+          "difference": {
+            "mean": -0.0159780869564005,
+            "ci95": [
+              -0.3818149481253599,
+              0.3339238665237936
+            ]
+          },
+          "interaction": {
+            "mean": -0.10387539261096339,
+            "ci95": [
+              -0.2930745061481481,
+              -4.2046163851949814e-05
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+PY-FIX-01|Why does n / 10 == 0 reject twenty?|The division operator tests a quotient, not the remainder.|2
+PY-FIX-02|Why does list(set(xs)) lose insertion order?|A set does not preserve the order of first occurrence.|5
+PY-FIX-03|Why does xs[len(xs)/2] fail in Python 3?|The division produces a float, but indices must be integers.|4
+PY-FIX-04|Why do all Python lambdas in a loop return the last i?|The closures capture the variable, not its current value.|7
+PY-FIX-05|Why is all(x>0 for x in []) true?|The empty iterable contains no counterexample.|3
+PY-FIX-06|Why does a + ',' + b fail for CSV fields with commas?|A comma inside a field needs quoting.|4
+PY-FIX-07|Why does dict.fromkeys(keys, []) share changes?|All keys refer to the same mutable list.|6
+PY-FIX-08|Why does s.strip('0x') delete a trailing zero?|The argument is a set of characters to remove from both ends.|6
+PY-GEN-01|Python function to emit unique values in order:|def stable_unique(xs):\n    seen = set()\n    for x in xs:|1
+PY-GEN-02|Python: convert uppercase spreadsheet letters to a column number.|def column(s):\n    result = 0\n    for ch in s:|5
+PY-GEN-03|Python function returning common parent of absolute file paths:|def common_parent(paths):\n    return os.path.commonpath([os.path.dirname(p) for p in paths])|7
+PY-GEN-04|Python generator for chunks of length n:|def chunks(items, n):\n    it = iter(items)\n    while True:|6
+PY-GEN-05|Python: count overlapping occurrences of a pattern.|def count(text, pat):\n    return sum(text.startswith(pat, i) for i in range(len(text)))|9
+PY-GEN-06|Python: round total invoice cost using Decimal.|def invoice(lines):\n    total = sum(Decimal(p) * n for p,n in lines)|8
+LOG-01|Markdown heading for a settings and locale log:|## Locale fallback|1
+LOG-02|Give a Markdown title for a snapshot version mismatch:|## Snapshot version mismatch|2
+LOG-03|Write a Markdown heading about a paused worker:|## Paused worker|1
+LOG-04|Markdown section title for an archive checksum mismatch:|## Checksum mismatch|1
+LOG-05|Markdown title for a test run summary:|## Test results|2
+LOG-06|Start a Markdown section on ASCII decoding failures:|## ASCII decoding errors|1
+MATH-01|Area of a 7.5 m by 4 m mural?|The area is 30 square metres.|4
+MATH-02|Time to cover 24 km at 48 km/h in minutes?|The time is 30 minutes.|4
+MATH-03|Four yellow and six purple tiles. Total count?|The total is 10 tiles.|4
+MATH-04|Three pumps fill a tank in 12 hours. Six identical pumps take how long?|They take 6 hours.|3
+MATH-05|A ribbon is cut in ratio 2:3:7. Total parts?|The sum is 12 parts.|4
+MATH-06|Eight quizzes average 74 points. Total points?|The total is 592 points.|4
