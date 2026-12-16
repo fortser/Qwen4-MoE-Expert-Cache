@@ -33,7 +33,7 @@ Use `unittest` with `test_*.py` files and `test_*` methods. Run `python -X utf8 
 
 ## Commits and Pull Requests
 
-Git history is unavailable in this working copy. Use short, imperative commit subjects. In the PR, explain the behavior change, list verification commands, and link the issue if one exists. For performance changes, include the engine revision and test settings. Add a screenshot for visible dashboard changes.
+Use short, imperative commit subjects. In the PR, explain the behavior change, list verification commands, and link the issue if one exists. For performance changes, include the engine revision and test settings. Add a screenshot for visible dashboard changes.
 
 ## Local Configuration and Data
 

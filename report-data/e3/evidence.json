@@ -1,0 +1,41 @@
+{
+  "run": "qwen4_e3_20261216T102923Z",
+  "plan": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+  "screening": {
+    "scenarios": 300,
+    "families": 180,
+    "categories": {
+      "PY-GEN": 30,
+      "PY-FIX": 30,
+      "CPP": 30,
+      "REVIEW": 30,
+      "AGENT": 30,
+      "LOG": 30,
+      "JSON": 30,
+      "RU": 30,
+      "EN": 30,
+      "MATH": 30
+    },
+    "closed_sha256": "0bc52015e3503dcf8a7c91930770d130c75f5196bbd4c29259fa0bab90e024d3",
+    "conflicts": []
+  },
+  "hashes": {
+    "protocol.md": "76be0132b417a3f130e108b4b0a99931d38dd66bfd2078d68994d26ad2d68970",
+    "manifest.json": "4a67bf4473dd52af57b17f593feb1b2773c3690e464d3a6a64293bf637121470",
+    "closed.json": "0f9bbe885c6bd45670aeb2a7ed638e74acf482c8d94f744ad00c801bbaac2464",
+    "pilot.json": "aa988073e3f37d721f1b776ec6e525c0e8fe60c4cb75a53e34227e45ad01b747",
+    "open.txt": "9a749adb80a5fb938e2b900ab4da2f6972224bf63d98291f59e30f69e9b1aac1",
+    "qwen4_expert_cache.py": "980da16170eab1fd23b96a01f83ae1b7ae016b30dca8f2cf30a13d86a8a198d8",
+    "qwen4_specialization.py": "97a7f4aee59f084ae2c4a85fd80d054902383c99e284aa5014a47b4e2eb6cb4d",
+    "qwen4_pilot.py": "16131a0d0b9ceb3080b4f9c1044a5ddc0735745a61dc03fc7db530f9050e1b4f",
+    "qwen4_pilot_report.py": "b62784ba1f23fcfb38f4b315de33eabca8ba1d7a009778490f193524b065b878",
+    "qwen4_corpus.py": "ac83e34c88fdf74328888183b2feafbc4259a0bb2cb44ecda8562a73b15a8aa4",
+    "qwen4_e3.py": "96e4244842b8157832c25502b3e7c95d4b8a2be5a704ea0151661e223ed27971",
+    "preflight": "89ce75116e689e3b2a28d70bfbe30df93a23dbafc88686fd377233073fdcaa5e"
+  },
+  "elapsed_s": 6504.249874,
+  "failures": 0,
+  "disk_bytes": 212440845,
+  "windows_sha256": "9b78473d5c05099744c9f0627137fabe4af534968bb550b876e5693bdd665fe1",
+  "verified_events": true
+}

@@ -1,0 +1,422 @@
+{
+  "steps": 38392,
+  "responses": {
+    "length": 152,
+    "stop": 148
+  },
+  "phases": {
+    "all": {
+      "PY-GEN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4729
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4655
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4770
+      },
+      "REVIEW": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4498
+      },
+      "AGENT": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 3357
+      },
+      "LOG": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4258
+      },
+      "JSON": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 818
+      },
+      "RU": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 3585
+      },
+      "EN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 3625
+      },
+      "MATH": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 4097
+      }
+    },
+    "1-8": {
+      "PY-GEN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "REVIEW": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "AGENT": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "LOG": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "JSON": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 237
+      },
+      "RU": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "EN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      },
+      "MATH": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 240
+      }
+    },
+    "9-32": {
+      "PY-GEN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "REVIEW": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "AGENT": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "LOG": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "JSON": {
+        "families": 18,
+        "scenarios": 28,
+        "steps": 464
+      },
+      "RU": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "EN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      },
+      "MATH": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 720
+      }
+    },
+    "33-64": {
+      "PY-GEN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      },
+      "REVIEW": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      },
+      "AGENT": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 930
+      },
+      "LOG": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      },
+      "JSON": {
+        "families": 8,
+        "scenarios": 9,
+        "steps": 105
+      },
+      "RU": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 944
+      },
+      "EN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 934
+      },
+      "MATH": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 960
+      }
+    },
+    "65-128": {
+      "PY-GEN": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1910
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1893
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1920
+      },
+      "REVIEW": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1858
+      },
+      "AGENT": {
+        "families": 16,
+        "scenarios": 27,
+        "steps": 1259
+      },
+      "LOG": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1757
+      },
+      "JSON": {
+        "families": 1,
+        "scenarios": 1,
+        "steps": 12
+      },
+      "RU": {
+        "families": 17,
+        "scenarios": 27,
+        "steps": 1353
+      },
+      "EN": {
+        "families": 18,
+        "scenarios": 28,
+        "steps": 1417
+      },
+      "MATH": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 1635
+      }
+    },
+    "129-159": {
+      "PY-GEN": {
+        "families": 17,
+        "scenarios": 29,
+        "steps": 899
+      },
+      "PY-FIX": {
+        "families": 18,
+        "scenarios": 28,
+        "steps": 842
+      },
+      "CPP": {
+        "families": 18,
+        "scenarios": 30,
+        "steps": 930
+      },
+      "REVIEW": {
+        "families": 17,
+        "scenarios": 28,
+        "steps": 720
+      },
+      "AGENT": {
+        "families": 8,
+        "scenarios": 12,
+        "steps": 208
+      },
+      "LOG": {
+        "families": 13,
+        "scenarios": 21,
+        "steps": 581
+      },
+      "JSON": {
+        "families": 0,
+        "scenarios": 0,
+        "steps": 0
+      },
+      "RU": {
+        "families": 9,
+        "scenarios": 13,
+        "steps": 328
+      },
+      "EN": {
+        "families": 12,
+        "scenarios": 14,
+        "steps": 314
+      },
+      "MATH": {
+        "families": 16,
+        "scenarios": 21,
+        "steps": 542
+      }
+    }
+  },
+  "inventory": {
+    "observed": 9906,
+    "sparse": 226,
+    "unseen": 108
+  },
+  "screen": {
+    "seed": 20261215,
+    "permutations": 9999,
+    "matched_n": {
+      "PY-GEN": 18,
+      "PY-FIX": 18,
+      "CPP": 18,
+      "REVIEW": 18,
+      "AGENT": 18,
+      "LOG": 17,
+      "EN": 18,
+      "MATH": 18
+    },
+    "exchangeable_blocks": 36,
+    "fixed": 1,
+    "bh05": 4151,
+    "by05": 2946
+  },
+  "coverage": {
+    "global": {
+      "8": 0.15767226116702351,
+      "16": 0.26318620480898935,
+      "32": 0.43046571002671424,
+      "48": 0.5544935436262473,
+      "64": 0.650379663460234
+    },
+    "class": {
+      "8": 0.2803223981373545,
+      "16": 0.4202323809764636,
+      "32": 0.6015195028291468,
+      "48": 0.7175665390793138,
+      "64": 0.795977898616666
+    }
+  },
+  "candidates": {
+    "PY-GEN": 634,
+    "PY-FIX": 440,
+    "CPP": 626,
+    "REVIEW": 577,
+    "AGENT": 832,
+    "LOG": 703,
+    "JSON": 1048,
+    "RU": 648,
+    "EN": 1048,
+    "MATH": 832
+  },
+  "stats": {
+    "input": {
+      "mean": 190.82666666666665,
+      "median": 145.0,
+      "q3": 151.0,
+      "maximum": 1474
+    },
+    "output": {
+      "mean": 128.97333333333333,
+      "median": 160.0,
+      "q3": 160.0,
+      "maximum": 160
+    },
+    "wall_s": {
+      "mean": 21.387116666666685,
+      "median": 21.65600000000086,
+      "q3": 23.034999999998945,
+      "maximum": 27.2970000000023
+    },
+    "load_s": {
+      "mean": 5.79753999999996,
+      "median": 5.734000000000378,
+      "q3": 5.75,
+      "maximum": 7.34400000000096
+    },
+    "prefill_s": {
+      "mean": 7.223046193333333,
+      "median": 7.0269165000000005,
+      "q3": 7.262930749999999,
+      "maximum": 12.686311
+    },
+    "decode_s": {
+      "mean": 6.1411209866666665,
+      "median": 6.45359,
+      "q3": 7.403779,
+      "maximum": 11.416672
+    },
+    "trace_bytes": {
+      "mean": 250853.06666666668,
+      "median": 305460.0,
+      "q3": 305460.0,
+      "maximum": 305460
+    },
+    "events_bytes": {
+      "mean": 347815.0266666667,
+      "median": 424944.0,
+      "q3": 430454.0,
+      "maximum": 442963
+    }
+  }
+}
