@@ -1,0 +1,190 @@
+[PY-GEN]
+Write stable_unique(xs) for a stream of hashable records, emitting each value once in first-seen order. Repeated None is a normal key.|set plus order, empty stream
+Implement a decoder for positive spreadsheet column numbers. column("AZ") returns 52. Reject empty input and anything except uppercase ASCII letters.|bijective base 26, validate
+Compute the common absolute parent of POSIX file paths without reading the filesystem. Return slash when only the root is shared. Input is nonempty and normalized.|components, dirname before commonpath
+Make chunks(iterable, n) return successive tuples of at most n items. Reject nonpositive sizes, handle infinite sources lazily, and retain a short final tuple.|bounded consumption, tail
+For a lowercase phrase, count overlapping occurrences of a nonempty pattern. The phrase aaaa contains aa three times. Do not use regular expressions.|advance one position
+Implement invoice(lines) for pairs of decimal price strings and integer quantities. Round the combined amount once to cents using half-even rounding.|Decimal sum, final quantize
+Find the longest common prefix among a list of Unicode names. Empty lists and lists containing an empty name must return the empty string.|prefix, empty cases
+Write partitions(total) yielding all ordered pairs of nonnegative integers a,b with a+2b=total. Emit increasing b. Negative totals have no solutions.|range and exact equation
+Provide a function checking a square sudoku region of side three containing integers or zeros. Zeros mean blanks, reject duplicates of nonzero digits and wrong shapes.|shape, range, nonzero uniqueness
+Build a reverse index for paragraphs split on whitespace. Map each casefolded word to sorted zero-based paragraph numbers, without duplicate references.|casefold and per-paragraph deduplication
+Implement an undo operation on a text buffer receiving append and backspace commands. Backspace at the beginning is harmless. Appends contain one character each.|stack and empty guard
+Find the shortest path length from a start node to a goal in an unweighted directed graph given as a neighbour map. Missing keys have no outgoing edges.|BFS with visited, zero and unreachable
+Encode a byte string as lowercase hex with a dash between bytes and two digits per byte. Do not emit trailing punctuation. Test leading zero bytes.|two-digit hex join
+Given (start,end) half-open meetings, compute maximum concurrent rooms. Ignore zero durations. Departures at a time precede arrivals at that time.|sweep with ends first
+Compute a trailing median for the last three readings at each index. Use all readings available so far at the beginning and average the two central values when necessary.|growing prefix then window
+Parse a duration in the exact form HH:MM:SS and return seconds. Allow two-digit hours up to 99 but enforce valid minutes and seconds.|strict syntax and limits
+Create a function that checks whether two nonempty strings differ by exactly one adjacent swap of unequal characters. Equal strings must fail.|two adjacent mismatches, crossed equality
+Implement transpose_sparse(entries) for triples row,column,value. Swap coordinates and sum duplicate values, omitting totals equal to zero. Return sorted triples.|coordinate aggregation and sort
+[PY-FIX]
+The discount must apply for multiples of ten including zero. def eligible(n): return n / 10 == 0. Twenty fails in production.|modulo test
+In def unique_ids(xs): return list(set(xs)), the published result must preserve insertion order. All values are hashable but unrelated types cannot be sorted.|dict.fromkeys
+The code def middle(xs): return xs[len(xs)/2] should return the upper middle item of a nonempty Python list. Calling it currently raises TypeError.|integer division
+A factory returns ten independent callbacks with def callbacks(): return [lambda: i for i in range(10)]. They currently all report nine.|bind loop value
+A report uses def positive(xs): return all(n > 0 for n in xs) and accepts an empty list. The contract requires at least one positive item and no other items.|nonempty and all positive
+A log writer uses def row(a,b): return a + ',' + b but a field may include commas or quotes. Return one valid CSV row with no terminating newline.|csv.writer and correct quoting
+The cache constructs counts using counts = dict.fromkeys(names, []), then counts[name].append(event). One user's events appear in another user's list.|per-key construction
+The function def trim_zero(s): return s.strip('0x') should remove one literal leading 0x when present. The string 0x1000 loses its suffix.|removeprefix
+In Python 3, def odds(nums): return len(x for x in nums if x%2) raises TypeError. Count odd integers from an iterator without materializing it.|sum per match
+The helper def parse(flag): return bool(flag) maps both 'false' and 'true' to true. Accept those two strings ignoring case and reject other spellings.|explicit mapping with validation
+A file scanner does for line in f: parts = line.split(' '), generating empty columns on repeated spaces and retaining newlines. Input is whitespace delimited.|split without argument
+A frequency table uses d[item] += 1 on a newly created empty dictionary, failing on the first item. Keys may be arbitrary hashable strings.|get default or Counter
+A function tests an optional threshold with if limit: values = values[:limit]. Zero must mean no results and None should mean no limit.|is not None
+A recursive factorial starts if n == 1: return 1 then returns n*fact(n-1). The input domain includes zero. Reject negative integers explicitly.|zero base, negative guard
+The parser def price(xs): return min(xs) returns '100' for ['100','21']. Values are decimal integer strings. Return the original string of minimum numeric value.|key=int
+A sorting function runs sorted(records, key=lambda r: r['name']) then returns records. It must leave the original untouched and return sorted copies of the sequence.|return sorted result
+The check def suffix(path): return path.endswith('.jpg' or '.png') rejects png. Only lower-case extensions should match.|tuple of suffixes
+An application deletes dictionary entries while iterating over d.items() when the value is None. Preserve the original dictionary object and other false values.|iterate snapshot and test identity
+[CPP]
+Implement an integer lower bound returning the index of the first element at least x in a sorted vector. Return size when no element qualifies.|binary search safe midpoint
+Write a C++17 function to compress consecutive spaces in a string to a single space. Preserve tabs and one leading or trailing space.|state machine for literal space
+Return the second largest distinct integer from a vector in one pass. Use std::optional when the result does not exist. INT_MIN is a valid value.|two distinct optional maxima
+Given unsigned integers, return the position of the least significant set bit starting from zero. For zero return -1. Do not use compiler extensions.|shift until low bit
+Implement right rotation of a mutable vector by an arbitrary size_t k, without a second vector. Deal with an empty container before taking a remainder.|std::rotate, reduce k
+Parse the final filename component from a slash-separated path, returning an empty string for a trailing slash. Avoid a dangling string_view by returning std::string.|rfind and substr
+Write a C++17 function returning the length of the longest strictly increasing contiguous run in an integer vector. Equal values end a run.|rolling lengths
+Convert a list of strings to a map from length to the number of items, including empty strings. Keep the keys ordered without manual sorting.|std::map of size_t
+Implement integer exponentiation by squaring for a double base and unsigned exponent. Define exponent zero to return one. Avoid recursion.|binary exponent
+Check whether an unsigned 64-bit number is a positive power of two. Return false on zero and do not convert to floating point.|nonzero and bit trick
+Write a function removing duplicate elements from a sorted vector of strings in place using standard algorithms. The final size must be correct.|erase unique
+Implement a queue of integer packets using two std::stack objects. Return std::optional on pop and transfer elements only when necessary.|FIFO amortized constant
+Return the sum of the two main diagonals of a square matrix of int as long long, counting the centre once. Input can be empty.|avoid double count
+For a std::string containing bytes, count all 256 possible byte values. Make the implementation safe when plain char is signed.|unsigned char index
+Implement a scope guard that resets a referenced boolean to false on destruction. Disable copying and ensure destruction cannot throw.|reference lifetime, deleted copy
+Read a stream line by line and return the last nonblank line. Spaces and tabs alone count as blank. Preserve whitespace in the selected line.|getline and find_first_not_of
+Write a C++17 template that swaps two array elements by index only if both indices are valid. Return a boolean and deduce array length by reference.|bounds and std::swap
+Given three unsigned side lengths decide whether they can form a nondegenerate triangle without overflow. Treat zero lengths as invalid.|sorted subtraction
+[REVIEW]
+A Python patch replaces if user is None with if not user. An empty mapping represents an authenticated guest. Is the change safe?|empty mapping incorrectly rejected
+A C++ loop now uses i <= v.size() instead of i < v.size() while reading v[i]. Evaluate the last iteration for a two-element vector.|past end
+A query refactor moves sorting after applying a limit of ten. The contract is the ten earliest records across the complete table. Is output preserved?|must order before limit
+A parser swaps split(':',1) for partition(':') and unpacks into three names. It first verifies the delimiter exists, and keeps only the first and last fields. Evaluate multiple delimiters.|equivalent under guard
+An image exporter previously wrote directly to its target. It now writes a temporary file in the same directory, closes it and uses os.replace. Review reader visibility versus durability.|atomic replacement, durability separate
+An updater changes a try/finally release into a release immediately after work(). The function work may raise. Inspect resource lifetime.|leak on exception
+A patch changes list.extend(other) to list.append(other) for a flat list of numbers. The caller passes [3,4]. Determine the structure after appending to [1,2].|nested list regression
+The code replaces a Python loop over sorted(set(tags)) with iteration over set(tags). Output is serialized and compared byte for byte. Review reproducibility.|loss of order
+A Python validator changes x >= 0 and x <= 100 to 0 <= x <= 100. The value is an immutable int already computed. Assess boundaries.|equivalent
+A date filter changes an exclusive upper bound on midnight of the next day to an inclusive one. Events may occur exactly at midnight. Check adjacent daily exports.|duplicate at boundary
+A JavaScript change replaces strict equality with loose equality when comparing the string field code against numeric zero. Empty strings are legitimate distinct codes.|coercion error
+A counter changes from a signed 32-bit int to a signed 64-bit int. The largest possible value is three billion. There is no external serialized layout. Assess the change.|wider type needed
+An HTML renderer starts escaping both title and body before interpolation. Both fields are contractually plain text and never preescaped. Does a literal ampersand still display correctly?|escaped once renders ampersand
+An ordered report changes key=(team,score) to key=(score,team). The required grouping is by team first. Give a minimal ordering example.|wrong precedence
+A function returning bytes changes from reading all bytes to decoding UTF-8 then encoding UTF-8. Files can contain any octets. Assess compatibility.|invalid UTF-8 raises
+A C++ range loop changes from auto item to const auto& item when only reading large records from an unchanged vector. Are there lifetime issues within the body?|valid reference, avoids copy
+A retry loop changes range(3) to range(1,4). The index is logged but never used for timing or decisions. Review count and log numbering.|three attempts, numbering changes
+A report changes Python math.floor(x) to int(x) for negative fractional values. The specification says round toward minus infinity. Assess with a counterexample.|negative truncation
+[AGENT]
+The user asks where a timeout default is defined. Search results show config/defaults.toml line 19 timeout=45 and docs/history.md line 4 describing 30 in a past release. Choose the next inspection.|read defaults.toml near 19
+A build produced a warning about inconsistent indentation in report.py line 88. The file has not been opened yet. Pi can read a range or run a formatter. The user asked for diagnosis only.|read surrounding lines, no rewrite
+You must trace who calls normalize_row. Its definition is already open in cleaning.py. The workspace has 300 modules. Which bounded search would find call sites without searching generated files?|search references in source excluding build
+The request is to identify changes already staged for the next commit. The current directory is a Git repository. No edits are allowed. Choose one command showing only staged file names.|git diff --cached --name-only
+A Python test fails only with an optional feature. The repository has tox.ini, a release archive and a screenshot. Locate how the feature environment is configured before running commands.|read tox.ini
+A help page points to a missing section in docs/usage.md. The file exists. The fragment is #quick-export. Inspect the heading names without rewriting the page.|read or search headings in usage.md
+The user asks which command is recommended for a full local build. The root lists CONTRIBUTING.md, dist.zip and images/. Only one file may be read next.|read CONTRIBUTING.md
+You have two failing checks. The first says fixture missing tools/demo.csv, the second says summary empty. A previous listing showed tools/fixtures/demo.csv. Decide which reference to inspect first.|locate fixture path used by first test
+The request forbids executing project code. The goal is to list dependencies of a Rust crate. Cargo.toml and a compiled binary are available. Select a safe next action.|read Cargo.toml
+The codebase includes frontend and backend packages. A TypeScript diagnostic identifies web/src/panel.ts line 24. A previous search found three files named panel.ts. Select the exact path to read.|web/src/panel.ts near 24
+An issue asks whether a change to a public Python helper is documented. Its implementation and tests have been read. The package includes docs/api and generated html. Pick a source-only search.|search docs/api for helper
+You need to reproduce a screenshot layout issue from saved text evidence. Two entries specify incompatible window widths. The user has not stated which is authoritative. Identify the next interaction.|ask which target width
+Pi must check a completed change for whitespace errors only. The patch is in the working tree, nothing staged. Which Git operation provides a check without altering files?|git diff --check
+The latest unit test reports success but the command was run in a different directory. The root contains two copies of the tests. Identify the current location before choosing a test path.|print working directory
+The task is to determine the license of the code in vendor/mathlib. The root uses MIT. The subdirectory contains COPYING and a README. Which evidence should be inspected first?|vendor/mathlib/COPYING
+A user asks which tracked files contain a literal asterisk followed by .dat. The shell may expand wildcard expressions. Propose one command that treats the pattern literally.|git grep -F with quoted pattern
+An offline task needs the schema of events stored in a local SQLite file. The project has an explicit schema.sql and a large snapshot. Prefer examining text. What should Pi do next?|read schema.sql
+The user wants the hash of the last commit affecting src/chart.py. There are uncommitted edits to the file. Select a command returning one commit ID without touching the edits.|git log -1 --format=%H -- src/chart.py
+[LOG]
+A01 reading settings ok. A02 locale fallback en. A03 font family Atlas not found. A04 layout skipped. A05 exit 1. The exporter requires Atlas. What stopped rendering?|A03 missing Atlas
+1 connected. 2 snapshot version 7. 3 reader supports versions 3 through 6. 4 rejected format. Which versions conflict and where is the evidence?|lines 2 and 3 version 7 above 6
+08:10 q=3 worker running. 08:11 q=11 worker paused. 08:12 q=19 worker paused. 08:13 q=18 worker running. When was the largest queue observed?|08:12 value 19
+L1 archive size ok. L2 expected digest ab31. L3 received ab13. L4 unpack cancelled. Which condition prevented extraction and what cannot be concluded about the cause?|L2 L3 mismatch, cause unknown
+T0 starting suite. T1 selected 7 tests. T2 passed 5. T3 skipped 2. T4 policy requires no skips. T5 job red. Explain the red status despite zero failed assertions.|T3 and T4 skip policy
+R1 forecast file opened. R2 decoding using ASCII. R3 byte 0xc3 invalid at position 19. R4 aborted. Which operation failed and can the intended encoding be inferred uniquely?|R3 ASCII decode failure, no unique encoding
+L01 scratch requested 480 MiB. L02 disk free 450 MiB. L03 allocation denied. L04 output absent. Identify the limiting resource and numerical shortfall.|L02 disk 30 MiB
+E1 read 275 rows. E2 excluded 21 duplicates. E3 rejected 4 incomplete records. E4 wrote 250 rows. Are the counts consistent assuming disjoint exclusions?|275 minus 21 minus 4 equals 250
+P1 stage init 84 ms. P2 reading 310 ms. P3 computing 206 ms. P4 flush 20 ms. Stages are sequential. Which stage accounts for exactly half the elapsed time?|P2 310 of 620
+C1 assembling catalog. C2 key violet already registered by module A. C3 module B attempted violet. C4 cannot finalize registry. Identify the conflict and affected components.|C2 C3 duplicate violet
+W1 rendering page 1. W2 page 2. W3 page 3 timeout. W4 retry page 3 ok. W5 published 3 pages. Distinguish the temporary error from the outcome.|W3 recovered W4 success W5
+G1 repository ready. G2 applying patch. G3 hunk 2 FAILED at 51. G4 one out of three hunks rejected. Does this log show a completely applied patch?|G3 G4 partial, second hunk
+F1 measured width 2049. F2 maximum supported width 2048. F3 resize disabled. F4 cannot encode. What constraint failed by what amount?|one pixel above max
+S1 job queued 11:01:30. S2 job started 11:02:45. S3 job finished 11:03:00. Separate waiting time and execution time.|75 s waiting, 15 s execution
+N1 clients 12. N2 capacity 12. N3 new client requested. N4 waiting for seat. What state does the new client enter and why?|N4 waiting all seats occupied
+B1 open input ok. B2 phase generate target=paper. B3 output directory read-only. B4 unable to save paper. Which step failed and was input reading successful?|B3 B4 write failure
+D1 local dataset dated March 1. D2 requested snapshot March 4. D3 offline mode enabled. D4 no cached match. Explain why the requested view is unavailable.|D1 date mismatch D3 offline
+H1 loading plugin alpha. H2 requires interface v2. H3 host exports only v1. H4 skipped alpha, others loaded. Identify whether the entire host failed.|H2 H3 incompatible plugin, host continued
+[JSON]
+Festival roster in original order. Ada plays flute and is confirmed. Omar plays bass, tentative. Lea plays cello, confirmed. Extract names of confirmed players in the array confirmed.|confirmed Ada Lea
+Station B recorded 8.4 mm on Monday and 0 mm on Tuesday. Wednesday was not measured. Output station and the nested object rain with lowercase weekday keys. Use null for missing readings.|B, monday 8.4, tuesday 0, wednesday null
+From the label Lot 0081, packed 2025-11-07, recyclable yes, extract lot as a string, date as an ISO string and recyclable as a boolean.|0081, 2025-11-07, true
+Trail signs show start at 320 metres, highest point 985 metres, end at 460 metres. Extract integer fields start_m, peak_m, end_m without doing any arithmetic.|320 985 460
+Email header snippet contains sender Mira, subject Meeting, recipients Leo and Nia, cc empty. Output sender, subject, to and cc. Both address lists are arrays of names.|Mira Meeting [Leo,Nia] empty cc
+A timetable states R5 departs 07:09 platform 4 and R6 departs 08:35 platform 1. Return departures in time order as objects with route, time and platform. Platform is numeric.|R5 07:09 4 then R6 08:35 1
+Movie title Night Train, year 1998, runtime 103 minutes, languages French and Italian. Create title, year, minutes and languages fields. Preserve language order.|Night Train 1998 103 French Italian
+A sensor label says minimum -4.5 C, maximum 12 C, alarm disabled. Extract numeric min, max and boolean alarm. Do not include units.|-4.5 12 false
+Survey counts are red 12, blue 9 and green 0. Represent these as keys of a counts object, keeping the zero. Only the object counts is allowed at the top level.|counts red 12 blue 9 green 0
+Conference desk rooms have nested capacities. Hall East seats 80 with a projector. West seats 40 with none. Produce rooms keyed East and West, with seats and projector per room.|East 80 true, West 40 false
+Inventory code P-47 is present in aisle C, shelf 09. The supplier is withheld. Extract id, aisle, shelf as strings and supplier as null.|P-47 C 09 null
+The recipe needs 100 g flour, 30 g butter and 50 ml water. List ingredients with name, quantity and unit. Preserve order and do not combine different units.|three ingredient objects correct units
+Match result after normal time Falcon 2, River 2. Penalties Falcon 5, River 4. Return arrays normal and penalties, always putting Falcon first.|normal [2,2] penalties [5,4]
+The parcel label contains recipient Ivan, address line Oak Street 7, postal code 00305, town Pine. Extract recipient plus nested address with street, postal and town. Preserve leading zeros.|Ivan Oak Street 7 00305 Pine
+Calendar reminder title Draft, repeats every 2 weeks on Friday, no end date. Extract title, interval_weeks, weekday and until. The last value must be null.|Draft 2 Friday null
+Product specifications give length 30 cm, width 12 cm, height 8 cm. Create dimensions_cm in that order as a numeric array and fragile equal to false.|[30,12,8] false
+A shipment lists serial numbers A01, A02 and B05. A02 is damaged, the others are intact. Return an array items with serial and damaged fields for every entry.|A01 false A02 true B05 false
+The catalogue lists guide Elm by Jo Park in print and ebook, priced at 12.50 USD. Extract title, author, formats, amount and currency. Keep amount numeric.|Elm Jo Park [print,ebook] 12.5 USD
+[RU]
+После ремонта в театре меняют нумерацию мест только в партере. Владельцы старых билетов получат новые номера в кассе до спектакля. На балконе посадка остаётся прежней. Повторно платить не нужно.|партер, касса, бесплатно, балкон без изменений
+В мастерской сушат два образца глины при одной температуре. Тонкая пластина высохла за сутки, толстая за трое. Влажность воздуха не измеряли. Мастер считает, что сравнение стоит повторить.|сроки, толщина, нет данных о влажности
+В городской архив передали фотографии без подписей. Сотрудники расставили их по датам на обороте, а снимки без дат выделили в отдельную папку. Имена людей на фотографиях пока неизвестны.|даты, отдельная папка, имена неизвестны
+Экспресс останавливается у нового вокзала лишь по выходным. В рабочие дни туда ходит местный поезд. В пятницу вечером экспресс проходит станцию без остановки. Расписание на праздники пока не утверждено.|пятница, местный поезд, выходные, праздники
+В питомнике часть саженцев поливали вечером, остальные утром. К концу недели обе группы прибавили в среднем по два сантиметра. Сведения о разбросе измерений не сохранились.|равный средний прирост, разброс неизвестен
+В читальном зале ввели электронную очередь на сканер. Запись открывается за день до визита. Заказ на печать по-прежнему принимают в порядке живой очереди у стойки. Ограничений на число страниц в сообщении нет.|сканер заранее, печать на месте
+В заповеднике закрыли северный маршрут до окончания гнездования птиц. Южная тропа открыта только с проводником. Уровень воды в реке проверяют каждый день, но переправу ещё не открыли.|север закрыт, юг с проводником, переправа закрыта
+После перехода на новый каталог поиск находит книги по названию и автору. Поиск по теме пока охватывает лишь издания после 2000 года. Старые карточки продолжают оцифровывать.|тема ограничена по году, работа продолжается
+На репетиции два микрофона записали один голос. Вторая дорожка оказалась тише. Микрофоны стояли на разных расстояниях от певца. Звукорежиссёр решил сравнить их ещё раз в одинаковых условиях.|тише вторая, разные расстояния
+Водитель получает электронный пропуск после подтверждения номера машины. Пропуск действует до конца текущего дня. При замене автомобиля нужно оформить другой пропуск, даже если водитель тот же.|привязка к машине, срок
+Маяк подаёт три вспышки подряд. Затем следует пауза в восемь секунд, и серия повторяется. Продолжительность самих вспышек в журнале наблюдения не указана.|три, пауза восемь, период неизвестен
+Паспорт изделия разрешает мыть съёмную крышку в посудомоечной машине. Корпус следует протирать влажной салфеткой. Инструкции по уходу за запасной вставкой пока не опубликованы.|раздельный уход, вставка неизвестна
+Фермер посеял горох на двух полях. На первом взошло девять семян из десяти, на втором девяносто из ста. Партии семян разные. Дальнейшая урожайность ещё не измерена.|доли совпадают, партии разные, урожай неизвестен
+В расписании лекций синий цвет означает очное занятие, зелёный — прямую трансляцию. Записи доступны только для двух отмеченных звёздочкой встреч. Одна из них была очной.|цвета, две записи, одна очная
+В поезде тестируют тихий вагон. В нём просят отключать звуковые уведомления и отвечать на звонки в тамбуре. Остальные вагоны работают по обычным правилам.|уведомления, звонки, один вагон
+Редакция принимает рассказы до десятого числа включительно. Рукописи без контактных данных возвращают на доработку. Отбор пройдёт в два тура. Дату объявления результатов сообщат позже.|срок включительно, контакты, два тура
+В марте в городе открыли две велостанции. В июне одну перенесли ближе к рынку, а вторую временно закрыли для ремонта. Новых станций летом не добавляли.|перенос, закрытие, число станций
+В отчёте о фестивале указаны только проходы через турникет главного входа. Участники с пропусками заходили через служебный вход, а часть гостей выходила и возвращалась. Уникальных посетителей не считали.|повторы, пропуски, нельзя узнать число людей
+[EN]
+A coastal survey used two boats. The first measured depth at noon and the second at dusk. The evening readings were higher, but the tide was not recorded. Both boats used calibrated instruments.|two times, higher evening, tide unknown
+The ticket desk accepts returns up to one day before a show. Subscribers may exchange seats until the doors open. An exchange does not entitle anyone to a cash refund after the deadline.|returns and exchanges have distinct deadlines
+A new printing press produced twice as many pages per hour during a single test. The old press printed photographs, whereas the new one printed plain text. Paper consumption was not measured.|different content, one trial, unknown paper use
+The community garden opens its greenhouse to visitors each Sunday. Seed swaps take place on the first Sunday of the month. The outdoor beds are visible from the road every day.|weekly access, monthly swap, beds visible
+A survey sent to all staff received forty replies. Thirty respondents favoured a later lunch break. The number of employees who received the survey was not published.|30 out of 40, response rate unknown
+One path to the hilltop is shorter but steeper than the other. The longer path passes a spring. Both routes use the same final staircase. The map gives no walking times.|slope, spring, common staircase
+At the pottery fair, admission covers demonstrations. Visitors pay separately for clay if they join a workshop. The price of finished items is set by each maker.|demonstrations included, clay extra
+The station broadcasts bulletins at the top of each hour. A correction to the morning bulletin aired at noon. The archived audio remains unchanged, with a written note attached.|noon correction, archive unchanged, note
+A parcel service sorts packages by destination at night. Items arriving after the sorting run wait for the next run. Delivery estimates begin when a parcel is sorted rather than when it is received.|nightly cutoff, estimate starts at sorting
+A robot vacuum cleaned the hall and stopped before entering the study. Its log reports a closed door. The charge indicator still showed sixty percent. The kitchen was outside the scheduled zone.|closed door, battery, kitchen excluded
+A digital atlas displays current borders by default. Historical layers are available for five selected years only. Place names in those layers reflect the labels printed on the original maps.|default current, five years, original labels
+An orchestra postponed its outdoor concert after rain damaged the stage covering. The rehearsal took place indoors at the planned time. Existing tickets will be honoured on the new date.|concert delayed, rehearsal unchanged, tickets valid
+A cafe offers reusable cups against a deposit. Customers recover the full deposit at any branch when they return an undamaged cup. A receipt is optional. The drink itself is never refunded.|any branch, intact cup, deposit only
+The west wing has a new lift. The lift reaches every public floor except the roof terrace. The terrace remains accessible by the ramp from the east wing. No opening times were changed.|lift exception, ramp, unchanged hours
+Two scanning teams digitized separate halves of a collection. One team finished earlier but had fewer large sheets. The supervisor has not compared the accuracy of the scans.|unequal sheets, timing, accuracy unknown
+A band released an instrumental version of a song on vinyl. The streaming edition includes vocals and an extra introduction. Both editions credit the same composer. Sales data are not available.|medium differences, same composer
+The farmers market moved to the square for winter. Stalls open one hour later on Saturdays. The weekday timetable is unchanged. The return to the riverside depends on repairs to the path.|winter venue, Saturday delay, conditional return
+The observatory publishes clear-sky photographs every morning. On cloudy nights it posts a written entry instead. Missing photographs therefore do not establish that the instruments failed.|clouds, written record, failure unproven
+[MATH]
+A rectangular mural is 7.5 m wide and 4 m high. Each sealed paint can covers 8 square metres for one coat. Two complete coats are required. How many whole cans must be purchased?|60 square metres, 8 cans
+A tram goes 24 km at 48 km/h and returns the same distance at 32 km/h without stopping. What is its average speed over the entire journey?|48 km in 1.25 h, 38.4 km/h
+A box contains four yellow and six purple tiles. Two are drawn without replacement. What is the probability both are yellow? Give a reduced fraction.|2/15
+Three identical pumps fill a tank in 12 hours at constant rates. After four hours one pump stops. How long in total will filling take?|12 pump hours used, remaining 24, 16 hours
+A ribbon is cut in the ratio 2 to 3 to 7. The longest piece measures 35 centimetres. Find the original length and the shortest piece.|60 and 10 cm
+A class average over eight quizzes is 74. A ninth quiz raises the average to 76. What is the ninth score?|684 minus 592 equals 92
+A cylinder has radius 3 cm and height 10 cm. Express its volume as a multiple of pi and convert the result to millilitres, rounding to one decimal place.|90 pi cubic cm, 282.7 ml
+Find the smallest positive integer that leaves remainder 2 when divided by 5 and remainder 3 when divided by 7. Show how smaller candidates are excluded.|17
+A rectangular courtyard has perimeter 54 metres. Its longer side exceeds the shorter by 5 metres. Find both side lengths and area.|11 and 16, 176 square metres
+A store needs 138 labels. Sheets hold 16 labels and come in packs of three sheets. How many packs are needed and how many labels remain unused?|3 packs, 6 unused
+A jar holds 500 grams of a mixture containing 12 percent salt by mass. Pure water is added to reach 8 percent. How much water must be added?|60 g salt, 250 g water
+The first term of an arithmetic progression is 5 and the common difference is 4. Find the sum of the first 25 terms and state the last term.|101 and 1325
+A cyclist leaves at 08:10 at 15 km/h. A second cyclist follows the same route at 08:40 at 25 km/h. When does the second catch the first?|45 minutes later, 09:25
+A map has scale 1 to 25000. A trail segment measures 8.4 centimetres on the map. Express the actual distance in kilometres.|2.1 km
+A shop sells notebooks at 3 for 7 coins or individually for 3 coins. A customer wants exactly 14 notebooks. What is the minimum total price?|four bundles plus two singles, 34
+A clock loses 90 seconds every six hours at a uniform rate. It starts correct at noon on Monday. What time does it show at noon on Wednesday?|12 minutes lost, 11:48
+A rectangular parcel measures 40 by 30 by 25 centimetres. Find its volume in litres and the surface area in square centimetres without any overlap allowance.|30 L, 5900 square cm
+An auditorium has 16 rows. The first contains 18 seats and every next row contains two more than the previous row. How many seats are there, and what fraction is in the final row?|528, 48/528 = 1/11

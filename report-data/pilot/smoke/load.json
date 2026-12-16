@@ -1,0 +1,189 @@
+{
+  "argv": [
+    "<results>\\lab_build_test\\candidate\\llama-server.exe",
+    "-m",
+    "<models>/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "-lv",
+    "4",
+    "--offline",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "15885",
+    "--alias",
+    "q4lab",
+    "-c",
+    "120000",
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "1024",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "none",
+    "--no-context-shift",
+    "--no-mmproj-auto",
+    "--metrics",
+    "--slots",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--no-cache-prompt",
+    "--moe-cache-mib",
+    "4096",
+    "--moe-cache-cpu-share",
+    "0.0",
+    "--load-mode",
+    "mmap",
+    "--cache-ram",
+    "0",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--lazy-mode",
+    "on",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "-cmoe",
+    "--no-warmup"
+  ],
+  "requested": {
+    "cache": 4096,
+    "manual": true,
+    "ub": 1024,
+    "ctx": 120000,
+    "share": 0.0,
+    "mode": "mmap"
+  },
+  "trace": false,
+  "verify": true,
+  "profile_sha": "da2a82a15b8ebb491d62873635e4d6a69d065f646be407721c4fc8c01821903f",
+  "before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver": "580.97",
+    "total": 12288,
+    "free": 10234,
+    "used": 1882,
+    "gpu_pct": 1,
+    "temperature": 49
+  },
+  "ram": {
+    "total": 49090,
+    "available": 33740,
+    "commit_free": 37646
+  },
+  "env": {
+    "LLAMA_SERVER_ROUTER_PORT": "15885",
+    "LLAMA_SERVER_CHILD_ROLE": "instance",
+    "LLAMA_MOE_CACHE_DIRECT_IO": "0",
+    "LLAMA_MOE_CACHE_WARM": "1",
+    "Q4LAB_PROFILE": "ids.csv",
+    "LLAMA_MOE_CACHE_WARM_MIN": "0",
+    "LLAMA_MOE_CACHE_SEED_CHECK": "1"
+  },
+  "load_s": 43.25,
+  "actual": {
+    "ctx": 120064,
+    "slots": 1,
+    "batch": 2048,
+    "ub": 1024,
+    "layers": "42/42",
+    "kv": [
+      [
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0"
+      ]
+    ],
+    "gpu_mib": 2324.32,
+    "host_mib": 31659.38,
+    "weights": [
+      [
+        "CPU_Mapped",
+        "20400.00"
+      ],
+      [
+        "CPU_Mapped",
+        "272.81"
+      ],
+      [
+        "CUDA0",
+        "2324.32"
+      ],
+      [
+        "CPU_Mapped",
+        "10986.57"
+      ]
+    ],
+    "flash": "enabled",
+    "mode": "mmap",
+    "cache_mib": 4094.09,
+    "groups": [
+      [
+        "16",
+        "q5_K",
+        "821"
+      ],
+      [
+        "8",
+        "q6_K",
+        "410"
+      ],
+      [
+        "16",
+        "q6_K",
+        "821"
+      ]
+    ],
+    "direct_io": false,
+    "device_lookup": [
+      "16",
+      "8",
+      "16"
+    ],
+    "template": "529011739d28ea415eb66acad3f93e30e7b62c1b6706b90958ed8519efeb53c3"
+  },
+  "idle": {
+    "prompt_tokens_total": 0.0,
+    "prompt_tokens_cached_total": 0.0,
+    "prompt_seconds_total": 0.0,
+    "tokens_predicted_total": 0.0,
+    "tokens_predicted_seconds_total": 0.0,
+    "n_decode_total": 0.0,
+    "n_tokens_max": 0.0,
+    "spec_decode_num_draft_tokens_total": 0.0,
+    "spec_decode_num_accepted_tokens_total": 0.0,
+    "spec_decode_num_drafts_total": 0.0,
+    "moe_cache_hits_total": 0.0,
+    "moe_cache_misses_total": 0.0,
+    "moe_cache_uploaded_bytes_total": 0.0,
+    "prompt_tokens_seconds": 0.0,
+    "predicted_tokens_seconds": 0.0,
+    "requests_processing": 0.0,
+    "requests_deferred": 0.0,
+    "n_busy_slots_per_decode": 0.0
+  },
+  "loaded": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver": "580.97",
+    "total": 12288,
+    "free": 1462,
+    "used": 10654,
+    "gpu_pct": 1,
+    "temperature": 52
+  },
+  "exit": 0,
+  "peak_mib": 10740,
+  "min_ram_mib": 13134
+}

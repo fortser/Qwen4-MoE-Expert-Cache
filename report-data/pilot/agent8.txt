@@ -1,0 +1,2 @@
+pytest -q: tests/test_orders.py::test_roundtrip FAILED. Traceback orders/wire.py:44 KeyError 'currency'. rg: ui/table.py renders labels only. Inspect A: ui/table.py B: orders/wire.py.
+Begin with exactly the correct letter A or B on its own line. Use the recorded tool output. Describe the next action, a minimal change, validation and rollback. Do not run tools. Give a detailed answer of at least 350 words.

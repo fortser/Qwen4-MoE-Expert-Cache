@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 · метрики</title>
+<style>
+  :root { color-scheme: dark; --bg: #0d1218; --panel: #151c25; --line: #2b3745; --less: #a7b7c8; --accent: #58d9bd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: #ecf2f8; font: 15px/1.45 "Segoe UI", sans-serif; }
+  main { max-width: 1320px; margin: auto; padding: 30px clamp(16px, 4vw, 50px) 50px; }
+  header, .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(25px, 4vw, 36px); letter-spacing: -.035em; }
+  h2 { font-size: 18px; }
+  .sub { color: var(--less); font-size: 13px; }
+  .status { border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; }
+  .status[data-active="true"] { color: var(--accent); border-color: #41796e; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .metric, section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .value { display: block; font-size: clamp(21px, 3vw, 32px); font-variant-numeric: tabular-nums; margin: 2px 0; }
+  .metric[data-active="true"] .value { color: var(--accent); }
+  section { margin-top: 16px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--accent); border-radius: 2px; }
+  .swatch.free { background: #33465a; }
+  .map { display: grid; grid-template-columns: 38px minmax(0,1fr); grid-template-rows: 280px auto; gap: 6px; margin: 18px 0 12px; }
+  .ticks { position: relative; color: var(--less); font: 11px ui-monospace, monospace; }
+  .ticks span { position: absolute; transform: translate(-50%, -50%); }
+  .yticks span { right: 0; transform: translateY(-50%); }
+  .xticks { height: 16px; grid-column: 2; }
+  canvas { display: block; width: 100%; height: 100%; background: #0f1923; cursor: crosshair; outline-offset: 3px; }
+  .layer { display: grid; grid-template-columns: minmax(150px, 200px) 1fr; gap: 12px; align-items: start; }
+  select { color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: inherit; }
+  .ids { color: var(--less); font: 13px/1.7 ui-monospace, monospace; overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--less); font-weight: 500; }
+  @media (max-width: 810px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { main { padding-top: 18px; } .layer { grid-template-columns: 1fr; } .map { grid-template-rows: 225px auto; } }
+</style>
+<main>
+  <header>
+    <div><h1>Qwen4 · метрики</h1><p class="sub" id="run">Подключение к сессии Pi</p></div>
+    <div class="status" id="status" role="status">Подключение</div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric" id="prefillCard"><h2>Prefill</h2><strong class="value" id="prefill">—</strong><p class="sub" id="prefillNote">Обработка входа</p></div>
+    <div class="metric" id="decodeCard"><h2>Decode</h2><strong class="value" id="decode">—</strong><p class="sub" id="decodeNote">Генерация ответа</p></div>
+    <div class="metric"><h2>VRAM</h2><strong class="value" id="vram">—</strong><p class="sub" id="gpu">Загрузка GPU</p></div>
+    <div class="metric"><h2>Попадания MoE</h2><strong class="value" id="hitRate">—</strong><p class="sub" id="upload">С начала запуска сервера</p></div>
+  </div>
+
+  <section>
+    <div class="bar">
+      <div><h2>Начальная загрузка экспертов</h2><p class="sub" id="profile">Проверка профиля</p></div>
+      <label>Слой <select id="layer" aria-label="Выбрать слой"></select></label>
+    </div>
+    <div class="legend sub">
+      <span><i class="swatch"></i>Загружен при старте</span><span><i class="swatch free"></i>Вне начального списка</span>
+      <span>По вертикали — слой, по горизонтали — ID эксперта. Состав кэша меняется во время запросов.</span>
+    </div>
+    <div class="map">
+      <div id="yticks" class="yticks ticks" aria-hidden="true"></div>
+      <canvas id="map" tabindex="0" aria-label="Карта предзагрузки. По вертикали слои, по горизонтали ID экспертов. Клавиши со стрелками выбирают слой."></canvas>
+      <div id="xticks" class="xticks ticks" aria-hidden="true"></div>
+    </div>
+    <div class="layer"><p id="layerInfo" class="sub"></p><p id="ids" class="ids"></p></div>
+    <p id="hover" class="sub"></p>
+  </section>
+
+  <section>
+    <div class="bar"><h2>Последние запросы</h2><p class="sub">Точные итоги из журнала сервера</p></div>
+    <div class="scroll">
+      <table><thead><tr><th scope="col">Запрос</th><th scope="col">Prefill</th><th scope="col">Вход обработан</th><th scope="col">Decode</th><th scope="col">Выход</th><th scope="col">Prefill + Decode</th></tr></thead>
+      <tbody id="history"><tr><td colspan="6" class="sub">Ожидание завершённого запроса</td></tr></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const text = (id, value) => { $(id).textContent = value; };
+  const format = (value, digits = 0) => Number.isFinite(value)
+    ? value.toLocaleString('ru-RU', {maximumFractionDigits: digits}) : '—';
+  const rate = value => Number.isFinite(value) ? `${format(value, 1)} ток/с` : '—';
+  let profile;
+  let layerNumbers = [];
+  let lastHistory = '';
+
+  function tick(id, value, position, vertical) {
+    const element = document.createElement('span');
+    element.textContent = value;
+    element.style[vertical ? 'top' : 'left'] = `${position}%`;
+    $(id).append(element);
+  }
+
+  function selectLayer(layer) {
+    const selection = profile.layers[layer];
+    $('layer').value = layer;
+    text('layerInfo', `Слой ${layer} · ${selection.length} из ${profile.quotas[layer]} мест`);
+    text('ids', selection.join(', ') || 'Нет загруженных ID');
+    drawMap();
+  }
+
+  function drawMap() {
+    if (!profile) return;
+    const canvas = $('map');
+    const pixelRatio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(canvas.clientWidth * pixelRatio);
+    canvas.height = Math.round(canvas.clientHeight * pixelRatio);
+    const ctx = canvas.getContext('2d');
+    const cellWidth = canvas.width / profile.expertCount;
+    const cellHeight = canvas.height / layerNumbers.length;
+    layerNumbers.forEach((layer, row) => {
+      const y = Math.round(row * cellHeight);
+      const height = Math.max(1, Math.round((row + 1) * cellHeight) - y - 1);
+      ctx.fillStyle = layer === Number($('layer').value) ? '#405870' : '#253647';
+      ctx.fillRect(0, y, canvas.width, height);
+      ctx.fillStyle = '#58d9bd';
+      for (const id of profile.layers[layer]) {
+        const x = Math.round(id * cellWidth);
+        ctx.fillRect(x, y, Math.max(1, Math.round((id + 1) * cellWidth) - x - 1), height);
+      }
+    });
+  }
+
+  function mapPosition(event) {
+    const bounds = $('map').getBoundingClientRect();
+    const expert = Math.min(profile.expertCount - 1, Math.floor((event.clientX - bounds.left) / bounds.width * profile.expertCount));
+    const row = Math.min(layerNumbers.length - 1, Math.floor((event.clientY - bounds.top) / bounds.height * layerNumbers.length));
+    return {layer: layerNumbers[Math.max(0, row)], expert: Math.max(0, expert)};
+  }
+
+  function showProfile(data) {
+    profile = data;
+    layerNumbers = Object.keys(data.layers).map(Number);
+    text('run', data.run);
+    text('profile', `${data.name} · ${format(data.count)} пар «слой, ID» · ${format(data.checked)} матриц проверено`);
+    $('profile').title = `SHA-256 ${data.sha}`;
+    layerNumbers.forEach((layer, row) => {
+      $('layer').add(new Option(layer, layer));
+      if (row % 8 === 0 || row === layerNumbers.length - 1) tick('yticks', layer, (row + .5) / layerNumbers.length * 100, true);
+    });
+    for (const id of [0, 64, 128, 192, data.expertCount - 1]) tick('xticks', id, (id + .5) / data.expertCount * 100, false);
+    selectLayer(layerNumbers[0]);
+    $('layer').addEventListener('change', event => selectLayer(Number(event.target.value)));
+    $('map').addEventListener('pointermove', event => {
+      const {layer, expert} = mapPosition(event);
+      text('hover', `Слой ${layer} · ID ${expert} · ${profile.layers[layer].includes(expert) ? 'загружен при старте' : 'вне начального списка'}`);
+    });
+    $('map').addEventListener('pointerleave', () => text('hover', ''));
+    $('map').addEventListener('click', event => selectLayer(mapPosition(event).layer));
+    $('map').addEventListener('keydown', event => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const index = layerNumbers.indexOf(Number($('layer').value)) + (event.key === 'ArrowUp' ? -1 : 1);
+      selectLayer(layerNumbers[Math.min(layerNumbers.length - 1, Math.max(0, index))]);
+    });
+    new ResizeObserver(drawMap).observe($('map'));
+  }
+
+  function showStatus(data) {
+    const labels = {waiting: 'Ожидание сервера', idle: 'Модель готова', prefill: 'Обработка входа', decode: 'Генерация ответа'};
+    const active = data.state === 'prefill' || data.state === 'decode';
+    text('status', `${labels[data.state]}${active && data.task != null ? ` · запрос ${data.task}` : ''}`);
+    $('status').dataset.active = active;
+    const previous = data.history[0];
+    for (const phase of ['prefill', 'decode']) {
+      const running = data.state === phase;
+      const last = previous?.[phase];
+      $(phase + 'Card').dataset.active = running;
+      text(phase, rate(running ? data.rate : last?.rate));
+      text(phase + 'Note', running ? `${format(data.tokens)} ток. · окно ≈ 3 с${phase === 'prefill' && data.cached ? ` · из KV: ${format(data.cached)}` : ''}`
+        : last ? `Запрос ${previous.task} · ${format(last.tokens)} ток.` : 'Ожидание замера');
+    }
+    const {used, total, gpu_pct, temperature, ram_free} = data.gpu;
+    text('vram', used != null ? `${format(used / 1024, 1)} / ${format(total / 1024, 1)} ГиБ` : '—');
+    text('gpu', used != null ? `GPU ${format(gpu_pct)}% · ${format(temperature)} °C · свободно RAM ${format(ram_free / 1024, 1)} ГиБ` : 'Ожидание телеметрии');
+    const {hits, misses, uploaded_bytes} = data.moe;
+    text('hitRate', hits + misses > 0 ? `${format(100 * hits / (hits + misses), 1)}%` : '—');
+    text('upload', uploaded_bytes != null ? `${format(uploaded_bytes / 2**30, 1)} ГиБ перенесено за запуск` : 'С начала запуска сервера');
+    const signature = JSON.stringify(data.history);
+    if (signature === lastHistory || !data.history.length) return;
+    lastHistory = signature;
+    const rows = data.history.map(({task, prefill, decode}) => {
+      const row = document.createElement('tr');
+      for (const cell of [task, rate(prefill?.rate), format(prefill?.tokens), rate(decode.rate), format(decode.tokens), prefill ? `${format((prefill.ms + decode.ms) / 1000, 2)} с` : '—']) {
+        row.insertCell().textContent = cell;
+      }
+      return row;
+    });
+    $('history').replaceChildren(...rows);
+  }
+
+  async function get(path) {
+    const reply = await fetch(path);
+    if (!reply.ok) throw new Error(reply.status);
+    return reply.json();
+  }
+
+  async function poll() {
+    try {
+      showStatus(await get('/status'));
+    } catch {
+      text('status', 'Связь с панелью потеряна');
+      $('status').dataset.active = false;
+    }
+    setTimeout(poll, 1000);
+  }
+
+  get('/profile').then(showProfile).catch(() => text('profile', 'Профиль недоступен'));
+  poll();
+</script>
+</html>

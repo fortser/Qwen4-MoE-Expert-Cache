@@ -1,0 +1,178 @@
+{
+  "argv": [
+    "<llama.cpp>\\build\\bin\\Release\\llama-server.exe",
+    "-m",
+    "<models>/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "-lv",
+    "4",
+    "--offline",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "16208",
+    "--alias",
+    "q4lab",
+    "-c",
+    "120000",
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "1024",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "none",
+    "--no-context-shift",
+    "--no-mmproj-auto",
+    "--metrics",
+    "--slots",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--no-cache-prompt",
+    "--moe-cache-mib",
+    "0",
+    "--moe-cache-cpu-share",
+    "0.0",
+    "--load-mode",
+    "mmap+mlock",
+    "--cache-ram",
+    "3328",
+    "--fit",
+    "on",
+    "--fit-ctx",
+    "120000"
+  ],
+  "requested": {
+    "cache": 0,
+    "manual": false,
+    "ub": 1024,
+    "ctx": 120000,
+    "share": 0.0,
+    "mode": "mmap+mlock"
+  },
+  "trace": false,
+  "verify": false,
+  "profile_sha": null,
+  "before": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver": "580.97",
+    "total": 12288,
+    "free": 10641,
+    "used": 1475,
+    "gpu_pct": 16,
+    "temperature": 55
+  },
+  "ram": {
+    "total": 49090,
+    "available": 34460,
+    "commit_free": 38380
+  },
+  "env": {
+    "LLAMA_SERVER_ROUTER_PORT": "16208",
+    "LLAMA_SERVER_CHILD_ROLE": "instance"
+  },
+  "load_s": 22.17199999999866,
+  "actual": {
+    "ctx": 120064,
+    "slots": 1,
+    "batch": 2048,
+    "ub": 1024,
+    "layers": "42/42",
+    "kv": [
+      [
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0"
+      ]
+    ],
+    "gpu_mib": 7887.13,
+    "host_mib": 26096.58,
+    "weights": [
+      [
+        "CPU_Mapped",
+        "2.01"
+      ],
+      [
+        "CPU_Mapped",
+        "1152.00"
+      ],
+      [
+        "CPU_Mapped",
+        "7936.00"
+      ],
+      [
+        "CPU_Mapped",
+        "704.00"
+      ],
+      [
+        "CPU_Mapped",
+        "5040.00"
+      ],
+      [
+        "CPU_Mapped",
+        "3.19"
+      ],
+      [
+        "CPU_Mapped",
+        "272.81"
+      ],
+      [
+        "CUDA0",
+        "7887.13"
+      ],
+      [
+        "CPU_Mapped",
+        "10986.57"
+      ]
+    ],
+    "flash": "enabled",
+    "mode": "mmap+mlock",
+    "cache_mib": 0,
+    "groups": [],
+    "direct_io": false,
+    "device_lookup": [],
+    "template": "529011739d28ea415eb66acad3f93e30e7b62c1b6706b90958ed8519efeb53c3"
+  },
+  "idle": {
+    "prompt_tokens_total": 0.0,
+    "prompt_tokens_cached_total": 0.0,
+    "prompt_seconds_total": 0.0,
+    "tokens_predicted_total": 0.0,
+    "tokens_predicted_seconds_total": 0.0,
+    "n_decode_total": 0.0,
+    "n_tokens_max": 0.0,
+    "spec_decode_num_draft_tokens_total": 0.0,
+    "spec_decode_num_accepted_tokens_total": 0.0,
+    "spec_decode_num_drafts_total": 0.0,
+    "moe_cache_hits_total": 0.0,
+    "moe_cache_misses_total": 0.0,
+    "moe_cache_uploaded_bytes_total": 0.0,
+    "prompt_tokens_seconds": 0.0,
+    "predicted_tokens_seconds": 0.0,
+    "requests_processing": 0.0,
+    "requests_deferred": 0.0,
+    "n_busy_slots_per_decode": 0.0
+  },
+  "loaded": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver": "580.97",
+    "total": 12288,
+    "free": 384,
+    "used": 11732,
+    "gpu_pct": 16,
+    "temperature": 51
+  },
+  "exit": 0,
+  "peak_mib": 11773,
+  "min_ram_mib": 20508
+}

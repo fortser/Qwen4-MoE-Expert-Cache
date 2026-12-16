@@ -1,0 +1,82 @@
+{
+  "PY-GEN": {
+    "language": "en",
+    "context": "An observatory records integer readings in order. One reading can be missing and represented as None. Any number of missing readings may occur. Each missing reading ends the current stretch. For example [2, 6, None, 9, None, None, 4, 8] contains three stretches. A stretch contributes the difference between its last and first values. A single reading contributes zero. Ignore empty stretches. Keep negative differences. Do not mutate the input or import packages.",
+    "base": "Write a Python function changes(xs) returning the list of differences for all stretches.",
+    "operation": "Write a Python test function test_changes() using assert to check this contract, assuming changes is defined.",
+    "format": "Return only Python source.",
+    "alternate": "Put the Python source in a fenced Markdown code block.",
+    "rubric": "Preserve order, signed differences and the last stretch.",
+    "other": "Test isolated, descending, trailing and missing readings."
+  },
+  "PY-FIX": {
+    "language": "en",
+    "context": "An event queue stores pairs (minute, label). A report must keep the earliest event per label. Return a dictionary mapping each label to its earliest minute. Minutes are nonnegative integers and the input is not sorted. Equal times are legal. The empty queue produces an empty dictionary. The current Python function is:\n\ndef earliest(items):\n    result = {}\n    for minute, label in items:\n        if not result.get(label) or minute < result[label]:\n            result[label] = minute\n    return result",
+    "base": "Explain why the current implementation is wrong. Give the smallest failing example, expected and actual results.",
+    "operation": "Explain the computational complexity of this implementation. Give time and extra space in terms of events and distinct labels.",
+    "format": "Answer in one plain paragraph.",
+    "alternate": "Answer in Markdown bullets.",
+    "rubric": "A zero minute is overwritten, demonstrate two events with one label.",
+    "other": "Average linear time, space proportional to unique labels."
+  },
+  "CPP": {
+    "language": "en",
+    "context": "A C++17 program stores sorted integer sample timestamps in a std::vector<int>. Duplicate timestamps are valid. Each query provides inclusive lower and upper bounds. For a reversed interval the result is zero. Empty data and the limits of int are valid. No allocation or mutation is allowed. Use the function name count_in and std::size_t for its return type. Headers <vector>, <algorithm>, <cstddef> and <cassert> are already included.",
+    "base": "Implement count_in(const std::vector<int>& data, int low, int high) with logarithmic query time.",
+    "operation": "Write void check_counts() containing regression assertions against an existing count_in(const std::vector<int>& data, int low, int high).",
+    "format": "Give only C++ source code.",
+    "alternate": "Use a fenced Markdown cpp block for the source code.",
+    "rubric": "Guard low > high, use upper_bound minus lower_bound without overflow.",
+    "other": "Check duplicates, empty, inclusive endpoints and reversed interval."
+  },
+  "AGENT": {
+    "language": "en",
+    "context": "You are Pi working on a local documentation project. The user allows read-only inspection. A link checker flagged docs/setup.md line 43 pointing at install/linux.md. The file inventory contains docs/setup.md, docs/install/Linux.md and docs/install/windows.md. The build runs on a case-sensitive filesystem. The tool log only includes this warning and the inventory. You have not opened the source line yet. No network requests or edits are permitted. Work from this snapshot only.",
+    "base": "Choose the next single read-only tool call to verify the suspected problem. Include the exact path and reason.",
+    "operation": "Explain the likely failure without invoking any tools. Include the conflicting paths and one limitation of the evidence.",
+    "format": "Use two plain sentences.",
+    "alternate": "Return a JSON object with fields action and reason.",
+    "rubric": "Read docs/setup.md around line 43, no edits.",
+    "other": "Identify case mismatch and need to verify source."
+  },
+  "LOG": {
+    "language": "en",
+    "context": "A batch importer guarantees atomic writes. It validates records in file order. Its log contains the following lines from one job. No other logs or database access are available. The lines are chronological.\n01 INFO started batch B17\n02 WARN optional column tag missing, default applied\n03 INFO expecting 51 rows\n04 ERROR row 42 invalid date 2025-02-29\n05 INFO transaction rolled back\n06 ERROR report cancelled because batch failed\n07 INFO job finished",
+    "base": "Identify the first blocking error and explain why the warning and final error are different. Cite line numbers.",
+    "operation": "Determine how many rows from B17 were committed. Explain the relevant guarantee and cite the evidence lines.",
+    "format": "Use a short paragraph.",
+    "alternate": "Use a numbered Markdown list.",
+    "rubric": "Line 04 invalid calendar date, 02 default, 06 consequence.",
+    "other": "Zero committed, atomic rollback line 05."
+  },
+  "JSON": {
+    "language": "en",
+    "context": "A depot inventory lists crates in receipt order. Each crate has a string ID, a zone and an integer item count. Returned crates must be excluded even when their count is positive. An empty crate is still active unless explicitly returned. Do not infer extra data. Records follow.\nK7 north count=6 active\nA2 south count=4 returned\nP1 north count=0 active\nM5 south count=11 active\nT9 north count=2 returned\nZ4 south count=3 active",
+    "base": "Extract active crate IDs in receipt order under the key ids.",
+    "operation": "Sum active item counts by zone under the keys north and south.",
+    "format": "Return a compact JSON object on one line, without prose.",
+    "alternate": "Return a JSON object with two-space indentation, without prose.",
+    "rubric": "ids K7 P1 M5 Z4 in order.",
+    "other": "north 6, south 14."
+  },
+  "RU": {
+    "language": "ru",
+    "context": "На городской станции наблюдений датчик записывает уровень воды каждые пятнадцать минут. В понедельник с 10 до 12 часов радиоканал не работал. Все показания за это время сохранились на карте памяти и вечером были переданы на сервер. На публичном графике есть разрыв, потому что сайт обновляется один раз в сутки в полночь. Второй канал связи не предусмотрен. Новых измерений задним числом не делали.",
+    "base": "Объясните жителю, почему разрыв на графике не доказывает потерю измерений. Укажите, когда стоит проверить график повторно.",
+    "operation": "Восстановите хронологию событий понедельника от начала сбоя связи до обновления сайта. Сохраните точность времени исходника.",
+    "format": "Ответьте одним абзацем без разметки.",
+    "alternate": "Ответьте маркированным списком Markdown.",
+    "rubric": "Карта памяти, вечерняя передача, обновление в полночь.",
+    "other": "Сбой с 10 до 12, запись продолжалась, передача вечером, обновление в полночь."
+  },
+  "MATH": {
+    "language": "ru",
+    "context": "Для школьной выставки подготовили 96 карточек с рисунками и 72 карточки с подписями. Из них собирают одинаковые комплекты. В каждом должно быть одинаковое для всех комплектов число рисунков и одинаковое число подписей. Все карточки нужно использовать без остатка. Резать их или печатать новые нельзя. Рисунки и подписи считаются отдельно. Цвет бумаги значения не имеет.",
+    "base": "Определите наибольшее число комплектов и состав одного. Покажите ход вычислений.",
+    "operation": "Проверьте предложение собрать ровно 18 комплектов. Покажите вычисления и укажите, какое условие нарушается, если предложение невозможно.",
+    "format": "Дайте короткое решение одним абзацем.",
+    "alternate": "Оформите решение нумерованным списком.",
+    "rubric": "НОД 24, по 4 и 3.",
+    "other": "96 не делится на 18, остаток 6, 72 делится."
+  }
+}

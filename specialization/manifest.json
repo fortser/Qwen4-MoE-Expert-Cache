@@ -1,0 +1,71 @@
+{
+  "study": "qwen4-specialization-v1",
+  "date": "2026-12-16",
+  "plan": 38,
+  "target": {
+    "platform": "Windows x64, i5-9400, RTX 3060 12 GiB",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+    "revision": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+    "sha256": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8",
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "tokenizer.ggml": "83597f28c5c54fe415cdac37a12c0a1354cc193140b74a29bcb18aa234ee8a08",
+      "tokenizer.chat_template": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78",
+      "llama-server.exe": "d7057169ae0c4851c8013ab64570a5dd1dfe41be0363b3fb12f90a93b159ae6c",
+      "llama.dll": "2fff3a1761719399ef394a13d6e2f97fd30e0a873dec629df96d47509bb3bbd3",
+      "llama-server-impl.dll": "4e61051cbd355895ef17e4867b1271b41872a596b73834a4dd55206c77c3a31e",
+      "ggml-cuda.dll": "19e945da8cb86d8ce1591cdbad0e31e18cc9e56b2de7794427befa79bf964961",
+      "llama-common.dll": "752a40e69351c228821f348e84280b4f6958f4473609de562c6c7a3dc5fc8dda",
+      "llama-moe-cache.cpp": "8983e441aa7619a901108e1c07b6ef974c5d212a5b174a27397b1e4cad0a789c",
+      "moe-cache-tune.py": "5d949cf8c73b5e2e38b4a9f2e21ebf1e9288a4f1736a32e6a8cfca9937b46a42"
+    },
+    "context": 120000, "expected_context": 120064, "slots": 1, "kv": "q8_0",
+    "batch": 2048, "ubatch": 1024, "flash_attention": true, "cache_mib": 5120,
+    "cpu_share": 0, "warmup": false, "kv_reuse": false, "mtp": false,
+    "jinja": true, "thinking": false, "temperature": 0, "seed": 20261215, "max_tokens": 160,
+    "env": {"LLAMA_MOE_LAYER_MAJOR_BATCH": "0", "LLAMA_MOE_CACHE_DIRECT_IO": "0", "LLAMA_MOE_CACHE_WARM": "0"}
+  },
+  "pilot": {
+    "mode": "R1", "families": ["PY-GEN", "PY-FIX", "CPP", "AGENT", "LOG", "JSON", "RU", "MATH"],
+    "variants": ["base", "format", "operation"],
+    "repeat_twice": ["PY-FIX/base", "CPP/format", "AGENT/operation", "RU/base"],
+    "extra_checks": ["empty", "one_token", "early_eos"],
+    "max_hours": 3, "max_gib": 4, "reserve_gib": 10,
+    "min_free_mib": {"vram": 10020, "ram": 24576, "commit": 23552}
+  },
+  "classes": ["PY-GEN", "PY-FIX", "CPP", "REVIEW", "AGENT", "LOG", "JSON", "RU", "EN", "MATH"],
+  "per_class": {
+    "open": {"families": 18, "extra_scenarios": 12},
+    "validation": {"families": 6, "extra_scenarios": 2},
+    "closed": {"families": 6, "extra_scenarios": 2}
+  },
+  "hypotheses": {
+    "H1": "Перенос рейтинга ID внутри класса между проектами выше перестановочного фона.",
+    "H2": "Избирательность по операции сохраняется при смене синтаксиса и оформления.",
+    "H3": "Состав ID меняется при переходах между фазами ответа с контролем позиции.",
+    "H4": "Вмешательство в выбранный ID сильнее снижает качество на целевых задачах, чем контроль того же слоя.",
+    "H5": "У малых групп есть совместный эффект сверх суммы одиночных вмешательств.",
+    "H6": "Предметный профиль сокращает время первых ответов относительно пустого, случайного и общего.",
+    "H7": "Выигрыш за сессию покрывает затраты на выбор и смену профиля."
+  },
+  "primary": [
+    {"pair": [5,130], "steps": [1,32], "a": "Причина ошибки Python", "b": "Бытовая причина", "language": "EN", "alternative": "greater"},
+    {"pair": [32,14], "steps": [9,32], "a": "Объяснение фрагмента", "b": "Дословное повторение", "alternative": "greater"},
+    {"pair": [20,78], "steps": [9,32], "a": "Причина ошибки функции", "b": "Назначение исправленной функции", "alternative": "greater"},
+    {"pair": [7,13], "steps": [25,40], "a": "Блок объяснения", "b": "Блок кода в обменённых позициях", "alternative": "greater"},
+    {"pair": [1,130], "steps": [1,32], "a": "Алгоритм на Python", "b": "Тот же алгоритм на C++", "alternative": "two-sided"},
+    {"pair": [23,128], "steps": [1,8], "a": "Заголовок Markdown", "b": "Та же строка без разметки", "alternative": "greater"},
+    {"pair": [39,65], "steps": [1,8], "relative_to": "heading", "a": "Заголовок в начале", "b": "Заголовок после 32 шагов", "alternative": "greater"}
+  ],
+  "code0": {
+    "trace_sha256": "f31e960893e60d3299567cf4c23ce4caff7ed9f7ca98d81c0779c4c44f2348d2",
+    "profile_sha256": "e0bb06ac0c3c162f15f9a9d3526f503ca0d9ae17194deb6d93b48fb2882174a6",
+    "output": 48, "start_record": 119, "expert_bytes": [1900544, 2039808, 2301952],
+    "trace_slots": [1027, 513, 1027], "device_slots": [1026, 512, 1026],
+    "expected": {
+      "records": 1999, "decode_records": 1880, "steps": 47, "choices": 15040, "unique_pairs": 3610,
+      "prefix_pairs": 2430, "prefix_covered": 7133, "prefix_total": 7360,
+      "continuation_covered": 5279, "continuation_total": 7680, "profile_pairs": 2537
+    }
+  }
+}

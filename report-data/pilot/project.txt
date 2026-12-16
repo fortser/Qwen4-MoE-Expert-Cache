@@ -1,0 +1,16 @@
+В локальном qwen4_context_bench.py нужно поддержать MoE-метрики.
+def engine_delta(before, after):
+    keys = (PROMPT_TOKENS, PROMPT_SECONDS, DECODE_TOKENS, DECODE_SECONDS, CACHE_HITS)
+    # Some builds instantiate a counter when the first event increments it.
+    result = {key: after[key] - before.get(key, 0) for key in keys if key in after}
+    optional = set(SPEC_COUNTERS)
+    optional.update(key for key in after if key.startswith("mtp_accepted_pos_"))
+    optional.update(key for key in after if key.startswith("llamacpp:spec_decode") and key.endswith("_total"))
+    result.update({key: after[key] - before.get(key, 0) for key in optional if key in after})
+    return result
+
+Сначала напиши строку Python вида MOE = (...) с тремя полными именами метрик
+llamacpp:moe_cache_hits_total, llamacpp:moe_cache_misses_total и llamacpp:moe_cache_uploaded_bytes_total.
+Затем перепиши функцию целиком. Сохрани прежние ключи, добавь дельты трёх счётчиков,
+учти рестарт процесса и вычисли долю попаданий. Если обращений нет, верни None.
+В конце приведи подробные тесты pytest для обычного случая, сброса и отсутствующих ключей.

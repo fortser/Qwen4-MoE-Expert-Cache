@@ -1,0 +1,33 @@
+```python
+MOE = (
+    "llamacpp:moe_cache_hits_total",
+    "llamacpp:moe_cache_misses_total",
+    "llamacpp:moe_cache_uploaded_bytes_total",
+)
+```
+
+---
+
+## Переписанная функция
+
+```python
+def engine_delta(before, after):
+    keys = (PROMPT_TOKENS, PROMPT_SECONDS, DECODE_TOKENS, DECODE_SECONDS, CACHE_HITS)
+    # Some builds instantiate a counter when the first event increments it.
+    result = {key: after[key] - before.get(key, 0) for key in keys if key in after}
+
+    # --- speculative decoding counters (unchanged) ---
+    optional = set(SPEC_COUNTERS)
+    optional.update(key for key in after if key.startswith("mtp_accepted_pos_"))
+    optional.update(key for key in after if key.startswith("llamacpp:spec_decode") and key.endswith("_total"))
+    result.update({key: after[key] - before.get(key, 0) for key in optional if key in after})
+
+    # --- MoE cache counters ---
+    for key in MOE:
+        if key not in after:
+            continue
+        after_val = after[key]
+        before_val = before.get(key, 0)
+
+        # Process restart: counter was reset to a lower value.
+        # Treat the

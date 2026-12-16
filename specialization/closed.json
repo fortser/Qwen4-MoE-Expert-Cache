@@ -1,0 +1,386 @@
+{
+  "study": "qwen4-specialization-v1",
+  "sha256": "0bc52015e3503dcf8a7c91930770d130c75f5196bbd4c29259fa0bab90e024d3",
+  "families": {
+    "C0101": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "648d20e40331730d94e193d46ab673bbe9e3354742ca50add64b97d6b813a253",
+        "format": "209b8ba9510f5debfa52ff57ae3a3d9298faf9e613db944792a530322e075536"
+      }
+    },
+    "C0102": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "ebca81769dae03d24bff9ff9092e91bd14b4c4a10cdedbd7dc65559a04acda45",
+        "format": "0b488f0e200506de87f7d0e030caad19193005abdc8605af98894d2aa49fe3a2"
+      }
+    },
+    "C0103": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "debfba0c7225e7c43094a0215025bf8518c93f31fb260c88b4bc14ecff162c44"
+      }
+    },
+    "C0104": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "87085088f6eda0d229cdddb2759f9c9a8b8e4069f5b68455891becd45793f902"
+      }
+    },
+    "C0105": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "a792ce6c167c46e9c0b7be69b496efd398dc8232a4085ec19b80860c97c19bcf"
+      }
+    },
+    "C0106": {
+      "category": "PY-GEN",
+      "variants": {
+        "base": "69298fd4933a4c54053bd8bd8c6deae76efc7765c51740d50713d62256695cc2"
+      }
+    },
+    "C0201": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "db61ddb224d70ba8cf9abbc8379d0bf006117a3230963d584a257054d7270b3d",
+        "format": "8765178e54dcc3862d5a62ab087b15fac5a76687266ff86f6472cfcdc1433e1d"
+      }
+    },
+    "C0202": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "77602481960d148c648fcd7d8ea66f473e2d2b3350e05c70b4443493af80b546",
+        "format": "47f40aa313229b840df9013abd2fd1db1c292792ad788549fa7a91613304b06f"
+      }
+    },
+    "C0203": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "4dfb0fb9113eb0249010faee83cea9ed8f3bda0b8cf5be38d482a08c54eda2e7"
+      }
+    },
+    "C0204": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "7d0566001749430c39f3f803dd038fa8ede4e86639278a28c9953623af1a7637"
+      }
+    },
+    "C0205": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "9a04ce94eca19100f27c530146a5e416d15dcb5d2e95b49990e9e7d1be9380f2"
+      }
+    },
+    "C0206": {
+      "category": "PY-FIX",
+      "variants": {
+        "base": "d190524ee5a6f25cccb9d26dfdcb76898dc5cf72752ec9bda0b467231b6e41c8"
+      }
+    },
+    "C0301": {
+      "category": "CPP",
+      "variants": {
+        "base": "0c9d8af5527c6d489f4cb62303d5763740c5f35469f47b674dfd865720815c09",
+        "format": "a807e46e2f7cf6a93d521ee2d53852a89d71980e0ed24e7dc0b98856012b5439"
+      }
+    },
+    "C0302": {
+      "category": "CPP",
+      "variants": {
+        "base": "11fa3e1f095b043b0245b238f1f441ae8344681a09deecad986fc813002c391f",
+        "format": "e21f6579e1e6ecff3a887dcf4fcdcceb148f59ffa02ba2772128424946ee9727"
+      }
+    },
+    "C0303": {
+      "category": "CPP",
+      "variants": {
+        "base": "3c04ed8b543000c0887b82e970d210bc7ef28dbcf3bdd606530b13a0489e805c"
+      }
+    },
+    "C0304": {
+      "category": "CPP",
+      "variants": {
+        "base": "151a4775bd406727cea148b263c5616b69cbf96a151ca9fb9794797e2fe25139"
+      }
+    },
+    "C0305": {
+      "category": "CPP",
+      "variants": {
+        "base": "9bc5d42ea2e473515e08c29f0c3064fe916c118e9f672dc9d059ec0ba6354c63"
+      }
+    },
+    "C0306": {
+      "category": "CPP",
+      "variants": {
+        "base": "e7cf941843d2bba536cd0b706bca0e5771c0e9fc2436e00855dd4fe23f7c795d"
+      }
+    },
+    "C0401": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "efaaa798af983cb768c59534b4872009593fb6de879b3275eb32e5d3d548257d",
+        "format": "5df9bcd72078d284451393e4a1705c44546fe684cfc27a7f472d9eac2e612439"
+      }
+    },
+    "C0402": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "21d28bfaac60d6e746ae56ddd17f4f8a28f3f8563644e2d7a16fa33d03cd30a2",
+        "format": "a7330a3ec2eebfce62abbad7f26d657e2ca0ada37b65215ce341e0c73a71f939"
+      }
+    },
+    "C0403": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "bf4e0e1d65341d0dac2f5b44feb7fb328b03da9278f8d2a854dbca1f378ca210"
+      }
+    },
+    "C0404": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "cbf0e79d1eca4f50b42d8739be9415dba66e57678cc85c261a333bb4a7f424ac"
+      }
+    },
+    "C0405": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "02db1b7ba2eba6cba38662988d84f8a705c220e9bc040e6304f67b70a0c1b64d"
+      }
+    },
+    "C0406": {
+      "category": "REVIEW",
+      "variants": {
+        "base": "1df74825b791696905d948460aa3ab4c63d4c32249acb14e11e70011e32e66a5"
+      }
+    },
+    "C0501": {
+      "category": "AGENT",
+      "variants": {
+        "base": "51b28a5fc9ed1044aba53078ca93117f4828ca8b6f065a75489dffff33868c59",
+        "format": "de7f9352d6bc6d5594711409c82ec914d19aff81ab0c29ba1aa6d45364f5e3a3"
+      }
+    },
+    "C0502": {
+      "category": "AGENT",
+      "variants": {
+        "base": "3f8125975e5c821d79f4203cc97fc326ca3b807141671a304f59f71e957c8152",
+        "format": "0e30a812156d73dbc987baf42f4ef16491e1dc808fa74f21b353f757b3c7b884"
+      }
+    },
+    "C0503": {
+      "category": "AGENT",
+      "variants": {
+        "base": "7619a8f1b4ceb02ad9a50913f325fa1fb9d545acf38a7fd54484bcbd6a0d8868"
+      }
+    },
+    "C0504": {
+      "category": "AGENT",
+      "variants": {
+        "base": "96d812768ec4d1f80e2423531684a2a5ba3fcf49d096f154c7bbc6fc92e306f0"
+      }
+    },
+    "C0505": {
+      "category": "AGENT",
+      "variants": {
+        "base": "214a7c795409be590f9199b9169f0d925618f0dc7c152ffb75cadde5c9f8b500"
+      }
+    },
+    "C0506": {
+      "category": "AGENT",
+      "variants": {
+        "base": "c16d2db3d4a6561e8e4714566f6a4906dbad9d29fbec03fe9f497021813eb7ab"
+      }
+    },
+    "C0601": {
+      "category": "LOG",
+      "variants": {
+        "base": "813240c859db26f6c2fc543e0270528b7ad96b2a959509763983b62b70d731e7",
+        "format": "b7607f537a42a5fef5244495e455922196d90cfd8a61506909dd3fcf6f1bf4fe"
+      }
+    },
+    "C0602": {
+      "category": "LOG",
+      "variants": {
+        "base": "cf2680e78e064f61264a0a170893edbe647fecd6fd76c73e6a9ed16d6402847b",
+        "format": "126ec21ff183d0ff80536d2f72f5197136fac1140a9df8c4a22405e587415975"
+      }
+    },
+    "C0603": {
+      "category": "LOG",
+      "variants": {
+        "base": "5f9e5c8583c25b8534698bebed291fe4bee3a9fb08308d3178d2794d64798105"
+      }
+    },
+    "C0604": {
+      "category": "LOG",
+      "variants": {
+        "base": "272c894f50edbf1801befa31691c3f24972122eb00fbb4167ee4f9a0288fb5a5"
+      }
+    },
+    "C0605": {
+      "category": "LOG",
+      "variants": {
+        "base": "4eb5791a92308a15b631b89fb8d53f7928381366642b202b3785358b3b260e46"
+      }
+    },
+    "C0606": {
+      "category": "LOG",
+      "variants": {
+        "base": "fd5f97e6f07e55d03ccf64b5f57c8a24165f2dd7c59bd3b0d0716fbd340e9515"
+      }
+    },
+    "C0701": {
+      "category": "JSON",
+      "variants": {
+        "base": "26fcd845f0687585f2825ad017f5dfe792fdc765ce8cf70494b7e1f05a1078bf",
+        "format": "15be52cef17b54f588dfb8359a7c561b3a684e9b310b93c951accdba759492be"
+      }
+    },
+    "C0702": {
+      "category": "JSON",
+      "variants": {
+        "base": "bfbdafafee7adae8631d0a433f203dbb3c44c6719bce26e2bad564c4feed7596",
+        "format": "ac0498a738a09a6c859ab98552008cf6f8fa21e41e5b798edb18de846ef17405"
+      }
+    },
+    "C0703": {
+      "category": "JSON",
+      "variants": {
+        "base": "95a65dee77117feaf72fd805aad4bf1c34ee7719dceea953a4b9e85b0a26684e"
+      }
+    },
+    "C0704": {
+      "category": "JSON",
+      "variants": {
+        "base": "b9b90b457e153d08a2505e380acb8998c5d698b345f9e066788824ca28d9dfae"
+      }
+    },
+    "C0705": {
+      "category": "JSON",
+      "variants": {
+        "base": "e6dfdeba930e90c894ccdc5b429dd424269dad9e91037a08ca132262eee6864c"
+      }
+    },
+    "C0706": {
+      "category": "JSON",
+      "variants": {
+        "base": "d1f61c93926f47b0abca6c1698370a5ccace947b251bfff4b8490b9a5cf07f85"
+      }
+    },
+    "C0801": {
+      "category": "RU",
+      "variants": {
+        "base": "fb8401ddd22604e04cf8b8a9819b45bcfb8978442b554556002286119d308a42",
+        "format": "6f94e64d54bfe1913d025583c14c30f9272ca4e1a2ab95aa0ecad8dcbf5c1262"
+      }
+    },
+    "C0802": {
+      "category": "RU",
+      "variants": {
+        "base": "fb7deebf1d363a4e074396fb1a8804930838158b78e8405c1419abebbb4ef625",
+        "format": "d6362916b38452d878db23890cdb0dfa06635ef8623eab40358da5b37e0ae36e"
+      }
+    },
+    "C0803": {
+      "category": "RU",
+      "variants": {
+        "base": "583630c8257015f262727d05ec1266c237b3069cbe4f6b4b56c43dbfe6977bd3"
+      }
+    },
+    "C0804": {
+      "category": "RU",
+      "variants": {
+        "base": "77898a6115cdae22e26f8d07eb94169ffaddd1d7e5da0a46c3f62423f5e4c1b7"
+      }
+    },
+    "C0805": {
+      "category": "RU",
+      "variants": {
+        "base": "839bad0d3be6f85078018da2a751afddb62752161517dad2669f94009f8afb25"
+      }
+    },
+    "C0806": {
+      "category": "RU",
+      "variants": {
+        "base": "bc6ed54c16e42fb596a699adeaf856a382c32af73a4b18eab541c44d99651ba8"
+      }
+    },
+    "C0901": {
+      "category": "EN",
+      "variants": {
+        "base": "34607f51ee35abf45f0266a60c2ea1c82b47a9bee7645ae10ba084eb4609b2f7",
+        "format": "dd4d5f6ba4a673bbc1df80d855977af5b49810d76db80d4cbeaed990f123afc7"
+      }
+    },
+    "C0902": {
+      "category": "EN",
+      "variants": {
+        "base": "24636812ea72ff414d38d88479832478452e9f2993677e2990f418531ad5eaff",
+        "format": "9590b54782728c71bc101b71d4ba88cd32fd012558ab2bd833320ab0367f2567"
+      }
+    },
+    "C0903": {
+      "category": "EN",
+      "variants": {
+        "base": "1788ada0b431bd84b227b3b6b1cd473c05b312d79711a10f666f8f44da1df3a5"
+      }
+    },
+    "C0904": {
+      "category": "EN",
+      "variants": {
+        "base": "9e62ef22ca8635ca4aa093336d1ac9ec43cb8a7ee557a3f0ec9be2a56636f80a"
+      }
+    },
+    "C0905": {
+      "category": "EN",
+      "variants": {
+        "base": "5fde9e65e4b6118b24c073c78623695341c6af4a921d39952a5cc533ce22e5a7"
+      }
+    },
+    "C0906": {
+      "category": "EN",
+      "variants": {
+        "base": "20ffc757c3354e9c73f8872bc4d805fa147516d23914d8d0b7b6f9e0fab45650"
+      }
+    },
+    "C1001": {
+      "category": "MATH",
+      "variants": {
+        "base": "d102785398afa2d0ff59fa917e87b42aad07fb76e87d446a76cf8d649a0f0a6f",
+        "format": "bc05588e0a9c82017f1a534bca55794da460ee94e78aade82caf97fd8fb7fa58"
+      }
+    },
+    "C1002": {
+      "category": "MATH",
+      "variants": {
+        "base": "4dffbfe9a10e9df30bc8fa43bf0cfb56819d02f53e9f639e9e09700a59b65ed0",
+        "format": "e57acf69b029b7acc24a02142f8163566ffa86eace321c10db932c885c5b3d94"
+      }
+    },
+    "C1003": {
+      "category": "MATH",
+      "variants": {
+        "base": "d4306e53239f55417dea0323a89bf1f8d67f216d41cb370db611698760c5bbc8"
+      }
+    },
+    "C1004": {
+      "category": "MATH",
+      "variants": {
+        "base": "3625fa668c8ec795a74a5e9b5adffb7da8fa1d4b0668dbf34738322b0c7dcaa7"
+      }
+    },
+    "C1005": {
+      "category": "MATH",
+      "variants": {
+        "base": "574b829db1326096ecd1e91b260fe2db9e56fd11376aba8e3a7aa988041ae578"
+      }
+    },
+    "C1006": {
+      "category": "MATH",
+      "variants": {
+        "base": "c46cd5ec076f4cb802b334e2ff3b5f371a88953cb02ff0f0901ea62befbb4009"
+      }
+    }
+  }
+}

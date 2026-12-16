@@ -1,0 +1,5 @@
+# Fixing `parse_port(s) = int(s) or 80`
+
+## The Bug
+
+The original implementation uses Python's `or` operator to provide a default value. This is a classic Python pitfall because `or

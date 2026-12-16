@@ -1,0 +1,32 @@
+## 1. Константа с полными именами MoE-метрик
+
+```python
+MOE = (
+    "llamacpp:moe_cache_hits_total",
+    "llamacpp:moe_cache_misses_total",
+    "llamacpp:moe_cache_uploaded_bytes_total",
+)
+```
+
+## 2. Переработанная функция `engine_delta`
+
+```python
+def engine_delta(before, after):
+    """
+    Вычисляет дельты счётчиков между двумя снимками метрик.
+
+    Поддерживает:
+      • базовые ключи (PROMPT_TOKENS, PROMPT_SECONDS, …),
+      • speculative-decoding счётчики,
+      • MoE-счётчики (hits / misses / uploaded_bytes),
+      • рестарт процесса (after < before → считаем, что before = 0),
+      • долю попаданий MoE-кэша (moe_cache_hit_ratio).
+    """
+
+    # ── 1. Базовые ключи ────────────────────────────────────────────────
+    keys = (PROMPT_TOKENS, PROMPT_SECONDS, DECODE_TOKENS,
+            DECODE_SECONDS, CACHE_HITS)
+    result = {key: after[key] - before.get(key, 0)
+              for key in keys if key in after}
+
+    # ── 

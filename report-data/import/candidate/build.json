@@ -1,0 +1,40 @@
+{
+  "devices": "Available devices:\n  CUDA0: NVIDIA GeForce RTX 3060 (12287 MiB, 11245 MiB free)",
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      "<results>\\qwen4_expert_cache_20261215T113508817632Z\\src",
+      "-B",
+      "<results>\\qwen4_expert_cache_20261215T113508817632Z\\b",
+      "-G",
+      "Visual Studio 17 2022",
+      "-A",
+      "x64",
+      "-DLLAMA_BUILD_COMMON=OFF",
+      "-DLLAMA_BUILD_APP=OFF",
+      "-DLLAMA_OPENSSL=OFF",
+      "-DGGML_BACKEND_DL=ON",
+      "-DGGML_NATIVE=OFF",
+      "-DGGML_CUDA=OFF",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DLLAMA_BUILD_NUMBER=13171",
+      "-DLLAMA_BUILD_COMMIT=cf15641df-lab",
+      "-DCMAKE_VS_GLOBALS=VcpkgEnabled=false;VcpkgApplocalDeps=false"
+    ],
+    [
+      "cmake",
+      "--build",
+      "<results>\\qwen4_expert_cache_20261215T113508817632Z\\b",
+      "--config",
+      "Release",
+      "--target",
+      "llama",
+      "--parallel",
+      "3"
+    ]
+  ],
+  "source": "8983e441aa7619a901108e1c07b6ef974c5d212a5b174a27397b1e4cad0a789c",
+  "patched": "04bab234be5f37daeacb71b2c5611d7337af17d645938fab8f7ee35804590ef8",
+  "library": "27013f5c19d28456faedfefd09e4def90350a9af69a4188c6561654f325bd8c0"
+}
