@@ -133,6 +133,11 @@
   }
 
   function showProfile(data) {
+    if (data.dynamic) {
+      text('run', data.run + ' · Динамический кэш MoE');
+      $('profile').closest('section').hidden = true;
+      return;
+    }
     profile = data;
     layerNumbers = Object.keys(data.layers).map(Number);
     text('run', data.run);

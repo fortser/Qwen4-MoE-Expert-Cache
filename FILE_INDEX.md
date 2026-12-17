@@ -21,6 +21,8 @@
 
 ## Основные скрипты
 
+[Сборка E6](qwen4_e6_build.py) добавляет [снимки слотов](specialization/e6_snapshot.inc) в отдельную DLL. [Запуск E6](qwen4_e6.py) сверяет импорт, проверяет пустой режим и измеряет сессии. [Разбор E6](qwen4_e6_report.py) проверяет исходные измерения и сохраняет сводки по [правилам E6](specialization/e6.md).
+
 [qwen4_specialization.py](qwen4_specialization.py) проверяет протокол исследования и контрольную трассу без запуска сервера. В `specialization/` находятся [протокол](specialization/protocol.md), [манифест](specialization/manifest.json) и [реестр закрытой выборки](specialization/closed.json).
 
 [qwen4_pilot.py](qwen4_pilot.py) запускает технический пилот E2 по [открытым сценариям](specialization/pilot.json). [qwen4_pilot_report.py](qwen4_pilot_report.py) перепроверяет трассы и рассчитывает затраты и перенос покрытия на другие семейства. Идеи для анализа собраны в [обзоре пользователя](docs/moe-research.md).

@@ -135,7 +135,9 @@ def launch_pi(pi, port, context_window, smoke_test=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=qwen.MODEL, help="Путь к первой части GGUF")
-    parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE, help="CSV с парами слой,ID")
+    cache = parser.add_mutually_exclusive_group()
+    cache.add_argument("--profile", type=Path, default=DEFAULT_PROFILE, help="CSV с парами слой,ID")
+    cache.add_argument("--dynamic", action="store_true", help="Штатный динамический кэш без предзагрузки CSV")
     parser.add_argument("--candidate", type=Path, help="Папка уже собранного llama-server и его DLL")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Проверить готовность без сборки, загрузки модели и запуска Pi")
@@ -145,6 +147,8 @@ def main():
     mode.add_argument("--dashboard-only", action="store_true", help="Открыть панель для уже запущенного сервера Pi")
     parser.add_argument("--terminal-worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.dynamic and args.candidate:
+        parser.error("--dynamic использует штатный движок и несовместим с --candidate")
 
     if args.dashboard_only:
         folder, port, audit = dashboard.current_run(RESULTS)
@@ -166,10 +170,12 @@ def main():
     pi = shutil.which("pi.cmd")
     qwen.require(pi, "Команда pi.cmd отсутствует в PATH. Установите Pi для Windows")
     qwen.say(f"Pi {qwen.run([pi, '--version'])}")
-    readback = json.loads(DEFAULT_PROFILE.with_name("readback.json").read_text(encoding="utf-8"))
-    geometry = [tuple(row) for row in readback["geometry"]]
-    profile = read_profile(args.profile.resolve(strict=True), geometry)
-    qwen.say(f"Профиль: {len(profile[2])} пар слой,ID")
+    profile = None
+    if not args.dynamic:
+        readback = json.loads(DEFAULT_PROFILE.with_name("readback.json").read_text(encoding="utf-8"))
+        geometry = [tuple(row) for row in readback["geometry"]]
+        profile = read_profile(args.profile.resolve(strict=True), geometry)
+        qwen.say(f"Профиль: {len(profile[2])} пар слой,ID")
 
     manifest = qwen.preflight(model, full=False)
     qwen.require((qwen.ROOT / "BUILD_INFO.txt").is_file(), "В комплекте llama.cpp отсутствует BUILD_INFO.txt")
@@ -177,13 +183,17 @@ def main():
     qwen.require(revision, "Не удалось определить ревизию установленного llama.cpp")
     qwen.say(manifest["versions"]["--version"])
     qwen.say("Оба шарда GGUF и CUDA0 проверены")
-    server = find_candidate(revision[1], args.candidate.resolve() if args.candidate else None)
+    if args.dynamic:
+        server = qwen.BIN / "llama-server.exe"
+        qwen.say(f"Штатный динамический кэш MoE, {CACHE_MIB} МиБ")
+    else:
+        server = find_candidate(revision[1], args.candidate.resolve() if args.candidate else None)
     if server is None:
         qwen.require(shutil.which("cmake"), "Нет готовой экспериментальной сборки и CMake отсутствует в PATH")
         qwen.require((qwen.ROOT / "src/llama-moe-cache.cpp").is_file(), "Для сборки требуются исходники Unsloth llama.cpp")
         qwen.require(shutil.disk_usage(PROJECT).free > 2048 * qwen.MIB, "Для сборки нужно больше 2048 МиБ на диске проекта")
         qwen.say("При запуске будет собрана отдельная DLL в results")
-    else:
+    elif not args.dynamic:
         qwen.say(f"Отдельная сборка: {server.parent}")
 
     free = manifest["gpu"]["free"]
@@ -208,9 +218,12 @@ def main():
         cfg = AgentConfig(CACHE_MIB)
         folder = run / "server"
         # Pi uses Node fetch, whose Sec-Fetch-Mode header is rejected by router children.
-        with qwen.server(folder, server, model, cfg, profile=profile[0], verify=True, router_child=False) as (port, meta):
-            audit = qwen.audit(folder, profile, geometry, verify=True)
-            qwen.say(f"Проверены {len(audit['resident'])} пар и {audit['checked'][0][0]} копий матриц")
+        path = profile[0] if profile else None
+        with qwen.server(folder, server, model, cfg, profile=path, verify=bool(profile), router_child=False) as (port, meta):
+            audit = None
+            if profile:
+                audit = qwen.audit(folder, profile, geometry, verify=True)
+                qwen.say(f"Проверены {len(audit['resident'])} пар и {audit['checked'][0][0]} копий матриц")
             models = qwen.request(port, "/v1/models")["data"]
             qwen.require(any(model["id"] == MODEL_ID for model in models), "Сервер не опубликовал ожидаемый ID модели")
             show_panel = args.dashboard and not args.smoke_test

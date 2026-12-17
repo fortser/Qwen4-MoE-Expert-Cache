@@ -1,0 +1,843 @@
+{
+  "run": "qwen4_e6_20261217T083715187395Z",
+  "revision": "b13171-cf15641dff3f155f919c14c776ed38364e712c1c",
+  "library": "9411786067648376d8a465d94bcf04e8b7c7e4e34222f9831dbf29bbe63a091d",
+  "completed_blocks": 17,
+  "planned_blocks": 23,
+  "loads": [
+    {
+      "block": "geometry",
+      "policy": "stock",
+      "ready_s": 60.51499999999942,
+      "load_s": 60.29699999999866,
+      "horizon_s": 61.75,
+      "peak_mib": 10547,
+      "min_ram_mib": 17632
+    },
+    {
+      "block": "small",
+      "policy": "P0",
+      "ready_s": 33.40600000000086,
+      "load_s": 33.15600000000086,
+      "horizon_s": 35.1880000000001,
+      "peak_mib": 10558,
+      "min_ram_mib": 17546,
+      "pairs": 0,
+      "checked": [
+        0,
+        0,
+        0
+      ],
+      "bytes": 0,
+      "import_us": 1068,
+      "overlap": {
+        "ready": {
+          "occupied": 497,
+          "common": 0,
+          "common_bytes": 0
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 0,
+          "common_bytes": 0
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 0,
+          "common_bytes": 0
+        }
+      }
+    },
+    {
+      "block": "small",
+      "policy": "edge",
+      "ready_s": 114.96899999999914,
+      "load_s": 114.5619999999999,
+      "horizon_s": 117.09399999999914,
+      "peak_mib": 10594,
+      "min_ram_mib": 17683,
+      "pairs": 12,
+      "checked": [
+        36,
+        0,
+        0
+      ],
+      "bytes": 24969216,
+      "import_us": 318631,
+      "overlap": {
+        "ready": {
+          "occupied": 497,
+          "common": 1,
+          "common_bytes": 2301952
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 4,
+          "common_bytes": 7741440
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 4,
+          "common_bytes": 8142848
+        }
+      }
+    },
+    {
+      "block": "small",
+      "policy": "inner",
+      "ready_s": 130.09300000000076,
+      "load_s": 129.70299999999952,
+      "horizon_s": 132.0,
+      "peak_mib": 10749,
+      "min_ram_mib": 17236,
+      "pairs": 12,
+      "checked": [
+        36,
+        0,
+        0
+      ],
+      "bytes": 24969216,
+      "import_us": 358910,
+      "overlap": {
+        "ready": {
+          "occupied": 497,
+          "common": 0,
+          "common_bytes": 0
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 3,
+          "common_bytes": 6643712
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 2,
+          "common_bytes": 4341760
+        }
+      }
+    },
+    {
+      "block": "admit_0_PG",
+      "policy": "PG",
+      "ready_s": 31.46899999999914,
+      "load_s": 31.140000000001237,
+      "horizon_s": 43.71899999999914,
+      "peak_mib": 10728,
+      "min_ram_mib": 16856,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 923039,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2133,
+          "common_bytes": 4459864064
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1529,
+          "common_bytes": 3206725632
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1184,
+          "common_bytes": 2441060352
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1365,
+          "common_bytes": 2850824192
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1537,
+          "common_bytes": 3209519104
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1490,
+          "common_bytes": 3122200576
+        }
+      }
+    },
+    {
+      "block": "admit_0_PY-FIX",
+      "policy": "PY-FIX",
+      "ready_s": 31.40600000000086,
+      "load_s": 31.17200000000048,
+      "horizon_s": 43.95300000000134,
+      "peak_mib": 10876,
+      "min_ram_mib": 16742,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 827707,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2175,
+          "common_bytes": 4551729152
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1693,
+          "common_bytes": 3555753984
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1298,
+          "common_bytes": 2688524288
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1497,
+          "common_bytes": 3131064320
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1676,
+          "common_bytes": 3505766400
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1640,
+          "common_bytes": 3436912640
+        }
+      }
+    },
+    {
+      "block": "admit_0_AGENT",
+      "policy": "AGENT",
+      "ready_s": 31.75,
+      "load_s": 31.54700000000048,
+      "horizon_s": 39.78100000000086,
+      "peak_mib": 10898,
+      "min_ram_mib": 16412,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 777653,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2167,
+          "common_bytes": 4534935552
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1812,
+          "common_bytes": 3787816960
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1356,
+          "common_bytes": 2795683840
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1505,
+          "common_bytes": 3140534272
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1573,
+          "common_bytes": 3290259456
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1739,
+          "common_bytes": 3637051392
+        }
+      }
+    },
+    {
+      "block": "admit_0_PR20261215",
+      "policy": "PR20261215",
+      "ready_s": 34.1869999999999,
+      "load_s": 33.79699999999866,
+      "horizon_s": 47.3119999999999,
+      "peak_mib": 10836,
+      "min_ram_mib": 16220,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 738579,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2194,
+          "common_bytes": 4584325120
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 627,
+          "common_bytes": 1309696000
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 647,
+          "common_bytes": 1353220096
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 661,
+          "common_bytes": 1382744064
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 595,
+          "common_bytes": 1239670784
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 637,
+          "common_bytes": 1329643520
+        }
+      }
+    },
+    {
+      "block": "admit_0_PR20261216",
+      "policy": "PR20261216",
+      "ready_s": 34.85900000000038,
+      "load_s": 34.5619999999999,
+      "horizon_s": 47.98400000000038,
+      "peak_mib": 10753,
+      "min_ram_mib": 16011,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 682480,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2194,
+          "common_bytes": 4582195200
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 628,
+          "common_bytes": 1311318016
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 642,
+          "common_bytes": 1345413120
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 671,
+          "common_bytes": 1410859008
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 630,
+          "common_bytes": 1320132608
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 671,
+          "common_bytes": 1399758848
+        }
+      }
+    },
+    {
+      "block": "admit_0_PR20261217",
+      "policy": "PR20261217",
+      "ready_s": 33.48400000000038,
+      "load_s": 33.25,
+      "horizon_s": 46.82799999999952,
+      "peak_mib": 10672,
+      "min_ram_mib": 16413,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 831873,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2191,
+          "common_bytes": 4578992128
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 615,
+          "common_bytes": 1283751936
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 685,
+          "common_bytes": 1427668992
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 688,
+          "common_bytes": 1442291712
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 643,
+          "common_bytes": 1337622528
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 642,
+          "common_bytes": 1338359808
+        }
+      }
+    },
+    {
+      "block": "admit_1_PR20261217",
+      "policy": "PR20261217",
+      "ready_s": 32.40600000000086,
+      "load_s": 32.15600000000086,
+      "horizon_s": 39.98400000000038,
+      "peak_mib": 10740,
+      "min_ram_mib": 16491,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 867028,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2191,
+          "common_bytes": 4578992128
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 608,
+          "common_bytes": 1267163136
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 680,
+          "common_bytes": 1422860288
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 686,
+          "common_bytes": 1441390592
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 615,
+          "common_bytes": 1283489792
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 621,
+          "common_bytes": 1292099584
+        }
+      }
+    },
+    {
+      "block": "admit_1_PR20261216",
+      "policy": "PR20261216",
+      "ready_s": 31.811999999999898,
+      "load_s": 31.625,
+      "horizon_s": 39.0,
+      "peak_mib": 11193,
+      "min_ram_mib": 16356,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 778344,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2194,
+          "common_bytes": 4582195200
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 658,
+          "common_bytes": 1379295232
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 655,
+          "common_bytes": 1370906624
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 680,
+          "common_bytes": 1426096128
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 623,
+          "common_bytes": 1300471808
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 617,
+          "common_bytes": 1287954432
+        }
+      }
+    },
+    {
+      "block": "admit_1_PR20261215",
+      "policy": "PR20261215",
+      "ready_s": 32.32800000000134,
+      "load_s": 32.07800000000134,
+      "horizon_s": 39.04700000000048,
+      "peak_mib": 11037,
+      "min_ram_mib": 16471,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 783756,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2194,
+          "common_bytes": 4584325120
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 627,
+          "common_bytes": 1306656768
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 660,
+          "common_bytes": 1380212736
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 689,
+          "common_bytes": 1441456128
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 642,
+          "common_bytes": 1345323008
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 621,
+          "common_bytes": 1291173888
+        }
+      }
+    },
+    {
+      "block": "admit_1_AGENT",
+      "policy": "AGENT",
+      "ready_s": 32.42199999999866,
+      "load_s": 32.15600000000086,
+      "horizon_s": 39.64099999999962,
+      "peak_mib": 10742,
+      "min_ram_mib": 16584,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 956897,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2167,
+          "common_bytes": 4534935552
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1687,
+          "common_bytes": 3540156416
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1355,
+          "common_bytes": 2796797952
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1504,
+          "common_bytes": 3144548352
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1474,
+          "common_bytes": 3078152192
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1738,
+          "common_bytes": 3640713216
+        }
+      }
+    },
+    {
+      "block": "admit_1_PY-FIX",
+      "policy": "PY-FIX",
+      "ready_s": 34.36000000000058,
+      "load_s": 34.07799999999952,
+      "horizon_s": 50.78199999999924,
+      "peak_mib": 11021,
+      "min_ram_mib": 15337,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 788435,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2175,
+          "common_bytes": 4551729152
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1651,
+          "common_bytes": 3459940352
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1262,
+          "common_bytes": 2613157888
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1446,
+          "common_bytes": 3026444288
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1666,
+          "common_bytes": 3478151168
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1657,
+          "common_bytes": 3468607488
+        }
+      }
+    },
+    {
+      "block": "admit_1_PG",
+      "policy": "PG",
+      "ready_s": 119.5630000000001,
+      "load_s": 119.25,
+      "horizon_s": 126.9380000000001,
+      "peak_mib": 11016,
+      "min_ram_mib": 15342,
+      "pairs": 2560,
+      "checked": [
+        7680,
+        0,
+        0
+      ],
+      "bytes": 5347737600,
+      "import_us": 792017,
+      "overlap": {
+        "ready": {
+          "occupied": 2560,
+          "common": 2133,
+          "common_bytes": 4459864064
+        },
+        "end": {
+          "occupied": 2564,
+          "common": 1575,
+          "common_bytes": 3301367808
+        },
+        "decode_0": {
+          "occupied": 2564,
+          "common": 1110,
+          "common_bytes": 2287149056
+        },
+        "decode_8": {
+          "occupied": 2564,
+          "common": 1295,
+          "common_bytes": 2712862720
+        },
+        "decode_32": {
+          "occupied": 2564,
+          "common": 1472,
+          "common_bytes": 3070296064
+        },
+        "decode_64": {
+          "occupied": 2564,
+          "common": 1555,
+          "common_bytes": 3251421184
+        }
+      }
+    },
+    {
+      "block": "control_0",
+      "policy": "stock",
+      "ready_s": 30.67200000000048,
+      "load_s": 30.45300000000134,
+      "horizon_s": 40.10900000000038,
+      "peak_mib": 11122,
+      "min_ram_mib": 15349,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    },
+    {
+      "block": "control_0",
+      "policy": "P0",
+      "ready_s": 35.75,
+      "load_s": 35.46900000000096,
+      "horizon_s": 51.96800000000076,
+      "peak_mib": 11372,
+      "min_ram_mib": 15004,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    },
+    {
+      "block": "control_1",
+      "policy": "P0",
+      "ready_s": 109.5,
+      "load_s": 109.23400000000038,
+      "horizon_s": 120.20299999999952,
+      "peak_mib": 10927,
+      "min_ram_mib": 15476,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    },
+    {
+      "block": "control_1",
+      "policy": "stock",
+      "ready_s": 30.79700000000048,
+      "load_s": 30.563000000000102,
+      "horizon_s": 40.76500000000124,
+      "peak_mib": 10971,
+      "min_ram_mib": 15439,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    },
+    {
+      "block": "control_2",
+      "policy": "stock",
+      "ready_s": 114.57799999999952,
+      "load_s": 114.34300000000076,
+      "horizon_s": 130.67199999999866,
+      "peak_mib": 10957,
+      "min_ram_mib": 15509,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    },
+    {
+      "block": "control_2",
+      "policy": "P0",
+      "ready_s": 215.64000000000124,
+      "load_s": 215.29700000000048,
+      "horizon_s": 226.01500000000124,
+      "peak_mib": 11106,
+      "min_ram_mib": 15991,
+      "choices": [
+        true,
+        true
+      ],
+      "format": [
+        false,
+        true
+      ],
+      "answers": [
+        "977c790ecc4b353a4a981ba3b21b43a833314f86b2f7d820e6218263a68fc7ba",
+        "f4fbf0ff60f27c5600ab2dc2e48c37c97455a1a2d777e12da44b11f0ab94bfde"
+      ]
+    }
+  ],
+  "control_ratios": [
+    1.295669301154361,
+    2.9486814669445818,
+    1.729636035263894
+  ],
+  "by_policy": {},
+  "distinct_responses": {},
+  "pilot": [],
+  "contrasts": {}
+}

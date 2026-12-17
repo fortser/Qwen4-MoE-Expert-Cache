@@ -125,7 +125,7 @@ AUDIT_IDS = r"""
 """
 
 
-def build_candidate(out, root=ROOT):
+def build_candidate(out, root=ROOT, *, instrument=None):
     cpp = Path("src/llama-moe-cache.cpp")
     supported = {
         "05e5d6c3380927c641e1724538ec54193f8124e2fd52de244c9dfbbe3fd1f945":"d967bd480",
@@ -158,6 +158,8 @@ def build_candidate(out, root=ROOT):
     ]:
         require(text.count(anchor) == 1, "Несовместимый код заполнения кэша")
         text = text.replace(anchor, new)
+    if instrument is not None:
+        text = instrument(text)
     (src / cpp).write_text(text, encoding="utf8")
     commands = [
         ["cmake", "-S", src, "-B", build, "-G", "Visual Studio 17 2022", "-A", "x64",
@@ -244,7 +246,8 @@ def engine_signature():
         BIN/"llama-common.dll",BIN/"ggml-cuda.dll")]
 
 
-def monitor(stop, child, path, readings, meta, signature):
+def monitor(stop, child, path, readings, meta, signature, min_loaded_free=None):
+    low = 0
     while not stop.is_set() and child.poll() is None:
         try:
             if engine_signature()!=signature or server_pids()-set(meta["background"])-{child.pid}:
@@ -254,6 +257,12 @@ def monitor(stop, child, path, readings, meta, signature):
             snap = sample(child)
             readings.append(snap)
             append(path, snap)
+            if min_loaded_free is not None and "loaded" in meta:
+                low = low + 1 if snap["free"] < min_loaded_free else 0
+                if low >= 2:
+                    meta["conflict"] = f"Два отсчёта VRAM ниже {min_loaded_free} МиБ"
+                    child.terminate()
+                    return
         except FileNotFoundError:
             meta["conflict"] = "Исчез файл движка или nvidia-smi"
             child.terminate()
@@ -342,7 +351,8 @@ def evidence(text, props, cfg):
 
 
 @contextlib.contextmanager
-def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, router_child=True):
+def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, router_child=True,
+           audit=evidence, idle_metrics=metrics, min_loaded_free=None):
     folder.mkdir()
     with socket.socket() as s:
         s.bind(("127.0.0.1",0))
@@ -376,7 +386,8 @@ def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, 
     with path.open("wb") as log:
         child = subprocess.Popen(argv, cwd=folder, env=env, stdin=subprocess.PIPE, stdout=log,
                                  stderr=subprocess.STDOUT, creationflags=creationflags)
-    thread = threading.Thread(target=monitor, args=(stop,child,folder/"resources.jsonl",readings,meta,signature),daemon=True)
+    thread = threading.Thread(target=monitor, args=(stop,child,folder/"resources.jsonl",readings,meta,signature,
+                                                   min_loaded_free),daemon=True)
     terminated = False
     try:
         thread.start()
@@ -396,12 +407,14 @@ def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, 
         require(Path(props["model_path"]).resolve()==model and child.poll() is None, "Другой сервер")
         save(folder/"props.json",props)
         save(folder/"slots.json",request(port,"/slots"))
-        meta["actual"] = evidence(path.read_text(encoding="utf8",errors="replace"),props,cfg)
-        meta["idle"] = metrics(port)
+        meta["actual"] = audit(path.read_text(encoding="utf8",errors="replace"),props,cfg)
+        meta["idle"] = idle_metrics(port)
         meta["loaded"] = gpu()
+        meta["ready_s"] = CLOCK()-start
         save(folder/"load.json",meta)
         yield port,meta
     finally:
+        close_start = CLOCK()
         stop.set()
         if child.poll() is None:
             try:
@@ -420,6 +433,8 @@ def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, 
             child.stdin.close()
         thread.join(4)
         meta["exit"] = child.returncode
+        meta["close_s"] = CLOCK()-close_start
+        meta["forced_termination"] = terminated
         if readings:
             meta.update(peak_mib=max(r["used"] for r in readings),
                         min_ram_mib=min(r["ram_free"] for r in readings))
@@ -509,7 +524,11 @@ def stream(port, prompt, limit, *, sse_log=None):
     body = dict(model="q4lab",messages=[dict(role="user",content=prompt)],max_tokens=limit,
                 stream=True,temperature=0,seed=20261215,cache_prompt=False,
                 stream_options=dict(include_usage=True), chat_template_kwargs=dict(enable_thinking=False))
-    conn = http.client.HTTPConnection("127.0.0.1",port,timeout=600)
+    return stream_chat(port, body, sse_log=sse_log)
+
+
+def stream_chat(port, body, *, sse_log=None, timeout=600, deadline=None):
+    conn = http.client.HTTPConnection("127.0.0.1",port,timeout=timeout)
     chunks, usage, timing = [], {}, {}
     first = last = reason = None
     done = False
@@ -519,6 +538,7 @@ def stream(port, prompt, limit, *, sse_log=None):
         with conn.getresponse() as resp:
             require(resp.status==200, f"chat HTTP {resp.status}")
             for line in resp:
+                require(deadline is None or CLOCK() < deadline, "Истёк общий срок запроса")
                 if sse_log is not None:
                     sse_log.write(line)
                 if not line.startswith(b"data:"):

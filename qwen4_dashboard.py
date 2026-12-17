@@ -52,6 +52,9 @@ class Dashboard:
         self.moe = {}
         self.latest = {"state": "waiting", "history": [], "gpu": {}, "moe": {}}
 
+        if audit is None:
+            self.profile = dict(run=folder.parent.name, dynamic=True)
+            return
         layers = {layer: [] for _, layer, _, _, _ in audit["geometry"]}
         for layer, expert in audit["resident"]:
             layers[layer].append(expert)
@@ -184,10 +187,14 @@ def current_run(results):
     for load in sorted(results.glob("pi-run-*/server/load.json"), key=lambda path: path.stat().st_mtime, reverse=True):
         meta = json.loads(load.read_text(encoding="utf-8"))
         audit = load.parents[1] / "audit.jsonl"
-        if "exit" not in meta and meta.get("pid") in pids and audit.is_file():
+        dynamic = (meta.get("actual", {}).get("cache_mib", 0) > 0 and "profile_sha" in meta
+                   and meta["profile_sha"] is None and meta.get("env", {}).get("LLAMA_MOE_CACHE_WARM") == "0")
+        if "exit" not in meta and meta.get("pid") in pids and (dynamic or audit.is_file()):
             argv = meta["argv"]
             port = int(argv[argv.index("--port") + 1])
             if qwen.request(port, "/health", timeout=3).get("status") == "ok":
+                if dynamic:
+                    return load.parent, port, None
                 record = json.loads(audit.read_text(encoding="utf-8").splitlines()[-1])
                 qwen.require(not record["missing"] and not record["extra"] and record["checked"],
                              "У запущенного сервера нет успешного аудита предзагрузки")

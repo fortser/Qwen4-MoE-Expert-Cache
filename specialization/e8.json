@@ -1,0 +1,23 @@
+{
+  "study": "qwen4-e8-v1",
+  "decoder_seed": 20261215,
+  "corpus_seeds": [45001, 45002, 45003],
+  "contexts": [[8192, 120000], [16384, 120000], [32768, 120000], [65536, 120000], [98304, 120000], [119488, 120000], [119488, 122880], [120000, 122880]],
+  "history_reserve": 256,
+  "input_tolerance": 16,
+  "ram_min_mib": 24576,
+  "commit_min_mib": 23552,
+  "vram_min_mib": 10020,
+  "loaded_reserve_mib": 512,
+  "loaded_stop_mib": 256,
+  "disk_reserve_gib": 10,
+  "background_seconds": 30,
+  "baseline_tolerance": 0.15,
+  "selection_saving": 0.05,
+  "adoption_saving": 0.10,
+  "adoption_win_fraction": 0.80,
+  "max_ttft_regression": 0.10,
+  "quality_margin": -0.02,
+  "bootstrap_seed": 45045,
+  "bootstrap_samples": 10000
+}
