@@ -1,0 +1,129 @@
+{
+  "run": "qwen4_e8_20261217T111733568243Z",
+  "engine": "cf15641df",
+  "selection": "5120",
+  "admitted_pairs": 0,
+  "auto_stop": {
+    "reason": "Два отсчёта VRAM ниже 256 МиБ",
+    "last_free_mib": [
+      135,
+      137
+    ]
+  },
+  "diagnostic_4096": [
+    {
+      "block": "cache-reserve-r1",
+      "session_s": 530.3130000000019,
+      "load_s": 26.890999999995984,
+      "min_free_mib": 1700,
+      "requests": [
+        {
+          "kind": "code",
+          "input": 119486,
+          "output": 300,
+          "finish": "length",
+          "decode": 26.760333202843142,
+          "ttft_s": 159.90600000000268,
+          "total_s": 171.0940000000046,
+          "cached": 0
+        },
+        {
+          "kind": "lookup",
+          "input": 119476,
+          "output": 87,
+          "finish": "stop",
+          "decode": 27.90569691557683,
+          "ttft_s": 159.42199999999866,
+          "total_s": 162.5,
+          "cached": 0
+        },
+        {
+          "kind": "agent",
+          "input": 119481,
+          "output": 320,
+          "finish": "length",
+          "decode": 29.54784388734769,
+          "ttft_s": 158.04699999999866,
+          "total_s": 168.84399999999732,
+          "cached": 0
+        }
+      ]
+    },
+    {
+      "block": "cache-reserve-r2",
+      "session_s": 530.6560000000027,
+      "load_s": 27.81199999999808,
+      "min_free_mib": 1765,
+      "requests": [
+        {
+          "kind": "code",
+          "input": 119486,
+          "output": 300,
+          "finish": "length",
+          "decode": 28.59168727770322,
+          "ttft_s": 158.88999999999942,
+          "total_s": 169.34399999999732,
+          "cached": 0
+        },
+        {
+          "kind": "lookup",
+          "input": 119486,
+          "output": 87,
+          "finish": "stop",
+          "decode": 27.09335551208017,
+          "ttft_s": 159.32800000000134,
+          "total_s": 162.5,
+          "cached": 0
+        },
+        {
+          "kind": "agent",
+          "input": 119480,
+          "output": 320,
+          "finish": "length",
+          "decode": 29.74508739833987,
+          "ttft_s": 159.23399999999674,
+          "total_s": 169.96800000000076,
+          "cached": 0
+        }
+      ]
+    },
+    {
+      "block": "cache-reserve-r3",
+      "session_s": 553.1719999999987,
+      "load_s": 28.968999999997322,
+      "min_free_mib": 1243,
+      "requests": [
+        {
+          "kind": "code",
+          "input": 119474,
+          "output": 300,
+          "finish": "length",
+          "decode": 28.21199987507462,
+          "ttft_s": 165.03199999999924,
+          "total_s": 175.64099999999598,
+          "cached": 0
+        },
+        {
+          "kind": "lookup",
+          "input": 119475,
+          "output": 87,
+          "finish": "stop",
+          "decode": 24.38908877543236,
+          "ttft_s": 164.81199999999808,
+          "total_s": 168.34300000000076,
+          "cached": 0
+        },
+        {
+          "kind": "agent",
+          "input": 119486,
+          "output": 320,
+          "finish": "length",
+          "decode": 25.47105278727974,
+          "ttft_s": 166.64099999999598,
+          "total_s": 179.17199999999866,
+          "cached": 0
+        }
+      ]
+    }
+  ]
+}

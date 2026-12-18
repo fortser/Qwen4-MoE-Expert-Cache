@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Qwen4 E8 · контекст</title>
+<style>
+body { margin: 2rem auto; max-width: 64rem; padding: 0 1rem; font: 1rem system-ui; color: #172840; }
+canvas { display:block; width:100%; max-width: 960px; height:auto; margin:1.5rem 0; }
+</style>
+<h1>Qwen4 E8 · длина входа</h1>
+<p>Медианы ответов на 300 токенов. Синим показано штатное окно, оранжевым расширенное.</p>
+<canvas width="960" height="340" id="decode" aria-label="Декод по длине входа"></canvas>
+<canvas width="960" height="340" id="ttft" aria-label="TTFT по длине входа"></canvas>
+<script>
+const rows = [{"input": 8190, "ctx": 120064, "decode": 34.90011505365688, "ttft": 11.079000000001543, "n": 3}, {"input": 16382, "ctx": 120064, "decode": 33.53245706331489, "ttft": 19.78200000000288, "n": 3}, {"input": 32766, "ctx": 120064, "decode": 34.99665366445395, "ttft": 36.51499999999942, "n": 3}, {"input": 65534, "ctx": 120064, "decode": 32.7974263124647, "ttft": 73.92099999999846, "n": 3}, {"input": 98302, "ctx": 120064, "decode": 32.86722695578687, "ttft": 136.45400000000154, "n": 3}, {"input": 119486, "ctx": 120064, "decode": 31.177774313580628, "ttft": 165.26600000000326, "n": 3}, {"input": 119486, "ctx": 122880, "decode": 32.61496776135879, "ttft": 138.60900000000038, "n": 3}, {"input": 120000, "ctx": 122880, "decode": 26.852766818386296, "ttft": 170.73400000000038, "n": 3}];
+for (const [key, label] of [['decode', 'Декод, ток/с'], ['ttft', 'TTFT, с']]) {
+  const ctx = document.getElementById(key).getContext('2d');
+  const top = 52, bottom = 288, left = 62, right = 918;
+  const ymax = Math.max(1, ...rows.map(r => r[key])) * 1.15;
+  const x = n => left + (right-left) * n/122880;
+  const y = n => bottom - (bottom-top)*n/ymax;
+  ctx.fillStyle = '#172840';
+  ctx.font = '19px system-ui';
+  ctx.fillText(label, left, 29);
+  ctx.font = '14px system-ui';
+  for (let i=0; i<=4; i++) {
+    const value = ymax*i/4;
+    ctx.fillStyle = '#172840';
+    ctx.fillText(value.toFixed(1), 9, y(value)+5);
+    ctx.strokeStyle = '#d6deeb';
+    ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
+  }
+  for (const n of [8192, 16384, 32768, 65536, 98304, 120000]) {
+    ctx.fillStyle = '#172840';
+    ctx.fillText(String(n), x(n)-20, 315);
+  }
+  for (const [stock, color] of [[true, '#1d62bc'], [false, '#ae4f12']]) {
+    const group = rows.filter(r => (r.ctx === 120064) === stock);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    group.forEach((r, i) => i ? ctx.lineTo(x(r.input), y(r[key])) : ctx.moveTo(x(r.input), y(r[key])));
+    ctx.stroke();
+    ctx.fillStyle = color;
+    for (const r of group) {
+      ctx.beginPath(); ctx.arc(x(r.input), y(r[key]), 5, 0, 2*Math.PI); ctx.fill();
+    }
+  }
+}
+</script></html>

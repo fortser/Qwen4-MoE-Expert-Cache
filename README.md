@@ -1,5 +1,7 @@
 # Qwen4 MoE Expert Cache
 
+**Длинный контекст и кэш E8** · [План №45](45_Qwen4_E8_context_cache_MTP_Pi_test_plan.md) · [Отчёт №46](46_Qwen4_E8_context_cache_MTP_Pi.md) · [Графики декода и TTFT](report-data/e8/context.html)
+
 **Скоростной пилот E6** · [Отчёт №44](44_Qwen4_E6_profile_pilot.md) · [Правила измерений](specialization/e6.md) · [Запуск Pi](#локальный-запуск-pi-с-выбранными-экспертами)
 
 **Функциональный пилот E5** · [Отчёт №43](43_Qwen4_E5_functional_pilot.md) · [Измерения](report-data/README.md#e5) · [Воспроизведение](#e5-replay)

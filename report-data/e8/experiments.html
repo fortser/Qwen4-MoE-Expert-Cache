@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Qwen4 E8 · сравнения</title>
+<style>
+body { margin:2rem auto; max-width:64rem; padding:0 1rem; font:1rem system-ui; color:#172840; }
+canvas { width:100%; max-width:960px; height:auto; }
+</style>
+<h1>Qwen4 E8 · сравнения</h1><main></main>
+<script>
+const panels = [{"title": "Попадания MoE, %", "points": [{"label": "4096 · 8192", "value": 71.92237428287555}, {"label": "4096 · 65536", "value": 72.35725013026021}, {"label": "5120 · 8192", "value": 77.20805286865571}, {"label": "5120 · 65536", "value": 77.18760535752598}, {"label": "Auto · 8192", "value": 79.70031561852036}, {"label": "Auto · 65536", "value": 79.81835085460916}]}, {"title": "Трафик MoE, МиБ", "points": [{"label": "4096 · 8192", "value": 55616.95098876953}, {"label": "4096 · 65536", "value": 54848.384857177734}, {"label": "5120 · 8192", "value": 45398.13995361328}, {"label": "5120 · 65536", "value": 45466.61376953125}, {"label": "Auto · 8192", "value": 40027.3323059082}, {"label": "Auto · 65536", "value": 39967.34619140625}]}, {"title": "Экономия времени MTP, %", "points": [{"label": "16384 code 256 · D=1", "value": -0.9302325581395321}, {"label": "16384 code 768 · D=1", "value": 7.011095074877538}, {"label": "16384 copy 256 · D=1", "value": 2.4375404038608717}, {"label": "16384 copy 768 · D=1", "value": 8.217683512270114}, {"label": "8192 agent 384 · D=1", "value": 4.471659159165842}, {"label": "8192 agent 384 · D=2", "value": -3.7820116881008836}, {"label": "8192 agent 384 · D=3", "value": -14.297109609604618}, {"label": "8192 agent 384 · D=4", "value": -27.837696583812832}, {"label": "8192 code 300 · D=1", "value": 0.1584705040521439}, {"label": "8192 code 300 · D=2", "value": -5.11706369493885}, {"label": "8192 code 300 · D=3", "value": -10.38748594212986}, {"label": "8192 code 300 · D=4", "value": -23.30486675587695}, {"label": "8192 copy 768 · D=1", "value": 10.119262739431377}, {"label": "8192 copy 768 · D=2", "value": -0.4717406327911844}, {"label": "8192 copy 768 · D=3", "value": -18.686337549943886}, {"label": "8192 copy 768 · D=4", "value": -36.618491030909816}]}];
+const main = document.querySelector('main');
+for (const panel of panels) {
+  const points = panel.points.filter(p => Number.isFinite(p.value));
+  if (!points.length) continue;
+  const h = main.appendChild(document.createElement('h2'));
+  h.textContent = panel.title;
+  const canvas = main.appendChild(document.createElement('canvas'));
+  canvas.width = 960;
+  canvas.height = panel.line ? 300 : Math.max(100, points.length*30+40);
+  canvas.setAttribute('aria-label', panel.title);
+  const g = canvas.getContext('2d');
+  const values = points.map(p => p.value), max = Math.max(1, ...values)*1.1;
+  const min = Math.min(0, ...values)*1.1;
+  const x = v => 238 + (v-min)/(max-min)*624;
+  g.font = '15px system-ui';
+  if (panel.line) {
+    const xpos = i => 58 + 868*i/Math.max(1, points.length-1);
+    const ypos = value => 260 - (value-min)/(max-min)*220;
+    g.strokeStyle = '#1d62bc';
+    g.lineWidth = 2;
+    g.beginPath();
+    points.forEach((p,i) => i ? g.lineTo(xpos(i), ypos(p.value)) : g.moveTo(xpos(i), ypos(p.value)));
+    g.stroke();
+    g.fillStyle = '#172840';
+    g.fillText(max.toFixed(1), 9, 42);
+    g.fillText(min.toFixed(1), 9, 260);
+    points.forEach((p,i) => {
+      if (i===0 || i===points.length-1 || i%Math.ceil(points.length/12)===0) {
+        g.fillText(p.label, xpos(i), 282);
+      }
+    });
+  } else {
+    points.forEach((p,i) => {
+      const y = 16+i*30;
+      const start = Math.min(x(0), x(p.value));
+      g.fillStyle = p.value < 0 ? '#ae4f12' : '#1d62bc';
+      g.fillRect(start, y, Math.max(1, Math.abs(x(p.value)-x(0))), 16);
+      g.fillStyle = '#172840';
+      g.fillText(p.label, 8, y+13);
+      g.fillText(p.value.toFixed(2), Math.max(x(0), x(p.value))+8, y+13);
+    });
+  }
+}
+</script></html>
