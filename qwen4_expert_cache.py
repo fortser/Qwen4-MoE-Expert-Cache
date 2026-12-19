@@ -352,7 +352,8 @@ def evidence(text, props, cfg):
 
 @contextlib.contextmanager
 def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, router_child=True,
-           audit=evidence, idle_metrics=metrics, min_loaded_free=None):
+           audit=evidence, idle_metrics=metrics, min_loaded_free=None, pin_profile=False):
+    require(not pin_profile or profile is not None, "Для закрепления требуется профиль")
     folder.mkdir()
     with socket.socket() as s:
         s.bind(("127.0.0.1",0))
@@ -372,6 +373,8 @@ def server(folder, exe, model, cfg, trace=False, profile=None, verify=False, *, 
         (folder / "ids.csv").write_bytes(profile.read_bytes())
         env.update(Q4LAB_PROFILE="ids.csv", LLAMA_MOE_CACHE_WARM="1", LLAMA_MOE_CACHE_WARM_MIN="0",
                    LLAMA_MOE_CACHE_SEED_CHECK=str(int(verify)))
+        if pin_profile:
+            env["Q4LAB_PIN"] = "1"
     meta = dict(argv=argv, requested=asdict(cfg), trace=trace, verify=verify,
                 profile_sha=sha(folder/"ids.csv") if profile is not None else None,
                 before=gpu(), ram=ram(), env={k:v for k,v in env.items() if k.startswith(("LLAMA_","Q4LAB_"))})

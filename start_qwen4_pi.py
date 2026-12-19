@@ -77,6 +77,8 @@ def find_candidate(revision, folder):
     if folder is not None:
         return check_candidate(folder, revision)
     for metadata in sorted(RESULTS.glob("*/candidate/build.json"), reverse=True):
+        if metadata.with_name("pin-build.json").exists() or metadata.parent.parent.name == "pin-lab":
+            continue
         try:
             return check_candidate(metadata.parent, revision)
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:

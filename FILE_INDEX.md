@@ -26,6 +26,16 @@
 | [start_qwen4_pi.bat](start_qwen4_pi.bat), [start_qwen4_pi.py](start_qwen4_pi.py) | Точка входа и управление локальной сессией Pi. Поддерживаются штатный динамический кэш `--dynamic`, CSV-профиль `--profile`, проверка запуска и управление панелью. |
 | [qwen4_dashboard.py](qwen4_dashboard.py), [qwen4_dashboard.html](qwen4_dashboard.html) | Локальный HTTP-сервер и панель Pi с метриками префилла, декода, MoE-кэша и памяти. |
 
+## Частичное закрепление
+
+[Отчёт №49](49_Qwen4_pinned_quotas.md) сравнивает четыре защищённые квоты при равномерном и индивидуальном распределении по слоям. [Стенд](qwen4_pin_quotas.py), [протокол](specialization/pin-quotas.md) и [сводка](report-data/pin-quotas/summary.json).
+
+[Отчёт №48](48_Qwen4_pinned_experts.md) сравнивает частотный рейтинг и выбор по промахам с защитой слотов и без неё. [Сборка DLL](qwen4_pin_build.py), [расчёт рейтингов](qwen4_pin.py), [стенд](qwen4_pin_bench.py), [сверка](qwen4_pin_report.py), [тесты](tests/test_qwen4_pin.py), [протокол](specialization/pinned.md) и [данные](report-data/pinned/summary.json).
+
+## Выбор экспертов под задачу
+
+[Отчёт №47](47_Qwen4_expert_transfer.md) сопоставляет покрытие карты, снимки VRAM и полное время сессии. [Стенд](qwen4_expert_transfer.py) использует списки E4 и DLL E6 по [протоколу пилота](specialization/expert-transfer.md). [Проверка и экспорт](qwen4_expert_transfer_report.py) формирует [агрегаты](report-data/expert-transfer/summary.json). [Тесты](tests/test_expert_transfer.py) проверяют расписание, покрытие, перемещение экспертов, трафик и качество JSON.
+
 ## Длинный контекст, кэш, MTP и Pi · E8
 
 | Файлы | Назначение |
